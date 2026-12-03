@@ -1,0 +1,247 @@
+:root {
+  color-scheme: light;
+  --forest: #244b34;
+  --forest-2: #35634e;
+  --forest-deep: #12291f;
+  --ink: #37322c;
+  --body: #4a4238;
+  --rust: #7a4611;
+  --gold: #d99535;
+  --gold-hover: #e6a442;
+  --gold-star: #945d10;
+  --paper: #e5e0d4;
+  --paper-raised: #efe9dc;
+  --mist: #f7f1e4;
+  --cream: #fff9ea;
+  --white: #ffffff;
+  --line: rgba(55, 50, 44, 0.14);
+  --line-strong: rgba(55, 50, 44, 0.28);
+  --border-input: rgba(55, 50, 44, 0.52);
+  --surface-card: rgba(247, 241, 228, 0.8);
+  --surface-header: rgba(239, 233, 220, 0.96);
+  --surface-overlay-strong: rgba(18, 41, 31, 0.88);
+  --surface-overlay-mid: rgba(18, 41, 31, 0.52);
+  --surface-overlay-soft: rgba(18, 41, 31, 0.14);
+  --surface-on-dark-subtle: rgba(255, 249, 234, 0.1);
+  --surface-on-dark-hover: rgba(255, 249, 234, 0.16);
+  --border-on-dark: rgba(255, 249, 234, 0.24);
+  --border-on-dark-strong: rgba(255, 249, 234, 0.78);
+  --text-on-dark-muted: rgba(255, 249, 234, 0.88);
+  --error-bg: #f9ebe8;
+  --error-border: #9e3223;
+  --error-text: #7a2115;
+  --shadow: 0 14px 34px rgba(18, 41, 31, 0.16);
+  --shadow-float: 0 10px 28px rgba(18, 41, 31, 0.28);
+  --serif: var(--font-display), Georgia, "Times New Roman", Times, serif;
+  --sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 0px;
+  --container: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  caret-color: var(--forest);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--forest-deep);
+  outline-offset: 3px;
+}
+
+.top-strip :focus-visible,
+.home-hero :focus-visible,
+.page-hero :focus-visible,
+.guide-hero :focus-visible,
+.section-dark :focus-visible,
+.band :focus-visible,
+.final-booking :focus-visible,
+.footer :focus-visible,
+.planner-sidebar :focus-visible,
+.inline-cta :focus-visible,
+.cookie-notice :focus-visible {
+  outline-color: var(--gold);
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--forest-deep);
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.home-hero h1,
+.page-hero h1,
+.guide-hero h1,
+.section-dark h2,
+.section-dark h3,
+.final-booking h2,
+.inline-cta h2,
+.planner-sidebar h2,
+.experience-card h3,
+.guide-card h3,
+.footer h3 {
+  color: var(--cream);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.6vw, 4.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(1.18rem, 1.45vw, 1.42rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.prose a,
+.legal-copy a,
+.simple-page a:not(.button),
+.faq-list a:not(.link-cta),
+.crew-inquiry-header a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover,
+.legal-copy a:hover,
+.simple-page a:not(.button):hover,
+.faq-list a:not(.link-cta):hover,
+.crew-inquiry-header a:hover {
+  color: var(--rust);
+}
+
+.container {
+  width: min(var(--container), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-muted {
+  background: var(--paper-raised);
+}
+
+.section-dark {
+  background: var(--forest-deep);
+  color: var(--cream);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .button:hover,
+  .rate-badge:hover,
+  .experience-card:hover,
+  .guide-card:hover,
+  .guide-list-card:hover,
+  .contact-card:hover,
+  .external-link-card:hover,
+  .room-preview:hover,
+  .sequence-frame:hover img,
+  .room-gallery-media:hover img {
+    transform: none !important;
+  }
+}

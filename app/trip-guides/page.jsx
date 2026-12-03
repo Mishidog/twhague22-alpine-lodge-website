@@ -16,29 +16,32 @@ export default function TripGuidesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Practical trip guides"
         title="A better mountain weekend starts before you pack the car."
-        copy="Use these guides to plan what to do, where to go, what to check, and how to use Alpine Lodge as the Davis room for the trip."
+        copy="Use these guides to plan what to do, where to go, what to check, and how to use Alpine Lodge as your Davis base."
         image="/images/alpine-lodge-local-view.jpg"
         alt="Mountain scenery near Davis, West Virginia"
+        primary="Reserve Your Room"
         secondaryHref="/trip-planner"
-        secondary="Use Planner"
+        secondary="Use Trip Planner"
       />
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Choose a guide"
             title="Built for travelers who want the area more than the lobby."
-            copy="These are not luxury itineraries. They are clear plans for people who want waterfalls, ski days, food, music, and a sensible room in Davis."
+            copy="Clear day-by-day plans for people who want waterfalls, ski days, food, music, and a sensible room in Davis."
           />
           <div className="guide-list">
             {tripGuides.map((guide) => (
               <Link href={`/trip-guides/${guide.slug}`} key={guide.slug} className="guide-list-card">
                 <div className="guide-list-image">
-                  <Image src={guide.image} alt={guide.alt} fill sizes="(max-width: 760px) 100vw, 24vw" />
+                  <Image
+                    src={guide.image}
+                    alt={guide.alt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, 300px"
+                  />
                 </div>
-                <div>
-                  <p className="eyebrow">Trip guide</p>
+                <div className="guide-list-copy">
                   <h2>{guide.title}</h2>
                   <p>{guide.description}</p>
                   <span className="text-link">

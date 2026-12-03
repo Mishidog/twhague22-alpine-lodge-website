@@ -25,20 +25,18 @@ export const site = {
 
 export const nav = [
   { label: "Rooms", href: "/rooms" },
-  { label: "Rates", href: "/rates" },
   { label: "Location", href: "/location" },
   { label: "Experiences", href: "/experiences" },
-  { label: "Trip Guides", href: "/trip-guides" },
-  { label: "Planner", href: "/trip-planner" },
+  { label: "Crew Stays", href: "/crew-lodging-davis-wv" },
   { label: "FAQ", href: "/faq" }
 ];
 
 export const highlights = [
   "850 Sawmill Lane in Davis, WV",
   "Rooms from $99 on select dates",
+  "About 5 minutes from Blackwater Falls",
   "Pet-friendly rooms available",
-  "Wi-Fi, refrigerator, private bath",
-  "About 5 minutes from Blackwater Falls"
+  "Wi-Fi, refrigerator, private bath"
 ];
 
 export const rateSignal = {
@@ -64,11 +62,11 @@ export const guestQuotes = [
     segment: "group"
   },
   {
-    name: "A 1",
+    name: "Verified Google guest",
     source: "Google review",
     sourceUrl: googleReviewsUrl,
     rating: 5,
-    context: "Guest review highlighting room comfort",
+    context: "Overnight stay in Davis",
     text: "Quiet, very large, well-insulated rooms.",
     segment: "room"
   },
@@ -85,28 +83,31 @@ export const guestQuotes = [
 
 export const rooms = [
   {
-    title: "Rooms For Mountain Trips",
+    title: "King Room",
+    bedSummary: "1 King bed · Solo travelers & couples",
     image: "/images/alpine-lodge-king-room-2.jpg",
     alt: "King guest room at Alpine Lodge in Davis, West Virginia",
-    caption: "Where you crash after Dolly Sods, ski laps, waterfall walks, and late dinner in Davis.",
+    caption: "1 King bed · Private bath, refrigerator, TV & Wi-Fi",
     description:
-      "A place to shower, recharge, keep drinks cold, and sleep before the next Davis-area plan. Rooms include private bathroom, refrigerator, flat-screen TV, Wi-Fi, and DirecTV."
+      "A straightforward Davis room for solo travelers or couples who want a clean place to shower, keep drinks cold, and sleep before the next trail or ski day. Includes private bathroom, refrigerator, flat-screen TV, Wi-Fi, and DirecTV."
   },
   {
-    title: "Designated Pet-Friendly Rooms",
+    title: "Two-Queen Room",
+    bedSummary: "2 Queen beds · Friends, families & pet stays",
     image: "/images/alpine-lodge-two-queen-room.jpg",
-    alt: "Two-bed guest room at Alpine Lodge in Davis, West Virginia",
-    caption: "A Davis landing spot when the dog is part of the road trip.",
+    alt: "Two-queen guest room at Alpine Lodge in Davis, West Virginia",
+    caption: "2 Queen beds · Designated pet-friendly options available",
     description:
-      "Designated pet-friendly rooms help travelers bring the dog to Davis, Blackwater Falls, Canaan Valley, and Thomas. Confirm availability and current policy when booking."
+      "Extra sleeping space for friends, families, or crew teammates sharing a Davis base. Designated pet-friendly rooms are available on select room types — confirm current availability and pet terms when booking."
   },
   {
-    title: "Close To The Whole Weekend",
+    title: "Three-Bed Group Room",
+    bedSummary: "3 beds · Ski groups, biking crews & families",
     image: "/images/alpine-lodge-three-bed-room.jpg",
     alt: "Spacious three-bed guest room at Alpine Lodge in Davis, West Virginia",
-    caption: "Park here, sleep here, then point the day toward waterfalls, snow, trails, food, or music.",
+    caption: "3 beds · Room for groups & gear",
     description:
-      "Stay in Davis and keep the weekend flexible: Blackwater Falls, Canaan Valley, Timberline Mountain, White Grass, Thomas, and downtown Davis are all within the trip plan."
+      "Spacious multi-bed layout built for ski weekends, mountain biking groups, or longer work stays. Keep everyone under one roof minutes from Blackwater Falls, Timberline, and downtown Davis."
   }
 ];
 
@@ -122,7 +123,61 @@ export const amenities = [
   "Coffee makers available at the front desk",
   "Designated pet-friendly rooms",
   "Easy access to Davis and nearby attractions",
-  "Direct Cloudbeds reservations"
+  "Direct online reservations"
+];
+
+export const amenityGroups = [
+  {
+    title: "In Every Room",
+    items: [
+      "Private bathroom",
+      "In-room refrigerator",
+      "Flat-screen TV with DirecTV",
+      "Free Wi-Fi",
+      "Irons and ironing boards"
+    ]
+  },
+  {
+    title: "On Property",
+    items: [
+      "Ice machine",
+      "Laundry machines",
+      "Coffee makers at the front desk",
+      "Area hiking maps at the office"
+    ]
+  },
+  {
+    title: "Policies & Booking",
+    items: [
+      "Designated pet-friendly rooms (confirm when booking)",
+      "Smoke-free guest rooms",
+      "Direct online reservations with live rates",
+      "Group booking options by phone"
+    ]
+  }
+];
+
+export const stayEssentials = [
+  {
+    label: "Check-in / Check-out",
+    value: "4:00pm check-in · 11:00am check-out",
+    note: "Early check-in is accommodated when availability allows."
+  },
+  {
+    label: "Office Hours & Late Arrival",
+    value: "Office open 3:00pm – 8:00pm",
+    note: "Arriving after 8:00pm? Call 304-259-5245 ahead so the lodge can coordinate check-in."
+  },
+  {
+    label: "Cancellation Policy",
+    value: "24-hour notice (except holiday weekends)",
+    note: "Confirm the exact cancellation terms for your dates on the booking page."
+  },
+  {
+    label: "Pets & Dining Notes",
+    value: "Designated pet rooms · No on-site dining",
+    note: "Confirm pet room availability when booking. Breakfast is not included and Sawmill Restaurant is permanently closed — downtown Davis dining is ~2 minutes away."
+  }
 ];
 
 export const amenityHighlights = [
@@ -195,7 +250,10 @@ export const experiences = [
   {
     slug: "blackwater-falls-lodging",
     title: "Blackwater Falls Lodging",
+    heroTitle: "Stay 5 minutes from Blackwater Falls State Park",
     eyebrow: "Waterfalls & state park days",
+    proximity: "local",
+    seasonTag: "all-year",
     seoTitle: "Lodging Near Blackwater Falls State Park | Alpine Lodge Davis WV",
     description:
       "Stay about 5 minutes from Blackwater Falls State Park at Alpine Lodge in Davis, WV, with rooms from $99 on select dates.",
@@ -219,12 +277,15 @@ export const experiences = [
   {
     slug: "canaan-valley-lodging",
     title: "Canaan Valley Lodging",
+    heroTitle: "Affordable Davis basecamp near Canaan Valley",
     eyebrow: "Four-season recreation",
+    proximity: "local",
+    seasonTag: "all-year",
     seoTitle: "Affordable Lodging Near Canaan Valley WV | Alpine Lodge",
     description:
       "Use Alpine Lodge in Davis as a fair-priced base about 15 minutes from Canaan Valley hiking, skiing, tubing, wildlife viewing, and scenic drives.",
-    image: "/images/fly-fishing-blackwater-river.jpg",
-    alt: "Fly fishing and mountain scenery near Davis and Canaan Valley",
+    image: "/images/alpine-lodge-local-view.jpg",
+    alt: "Highland mountain valley landscape near Davis and Canaan Valley, West Virginia",
     distance: "about 15 minutes from Alpine Lodge",
     budget: "Mix of free, low-cost, and paid activities",
     bestFor: ["skiing", "families", "wildlife", "hiking", "scenic drives"],
@@ -243,12 +304,15 @@ export const experiences = [
   {
     slug: "timberline-mountain-lodging",
     title: "Timberline Mountain Lodging",
+    heroTitle: "Downhill ski weekends near Timberline Mountain",
     eyebrow: "Downhill ski weekends",
+    proximity: "local",
+    seasonTag: "winter",
     seoTitle: "Lodging Near Timberline Mountain, Davis WV | Alpine Lodge",
     description:
       "Stay at Alpine Lodge in Davis, about 20 minutes from Timberline Mountain skiing, snowboarding, lift-served mountain days, and winter weekends.",
-    image: "/images/dolly-sods-autumn-road.jpg",
-    alt: "Highland forest road near Davis, West Virginia",
+    image: "/images/white-grass-ski-touring.jpg",
+    alt: "Snowy winter ski terrain near Davis and Canaan Valley, West Virginia",
     distance: "about 20 minutes from Alpine Lodge",
     budget: "Save on lodging, spend on the mountain",
     bestFor: ["skiing", "snowboarding", "groups", "winter weekends"],
@@ -267,7 +331,10 @@ export const experiences = [
   {
     slug: "white-grass-ski-lodging",
     title: "White Grass Ski Lodging",
+    heroTitle: "Cross-country ski weekends near White Grass",
     eyebrow: "Nordic skiing & snowshoeing",
+    proximity: "local",
+    seasonTag: "winter",
     seoTitle: "Lodging Near White Grass Ski Touring Center | Alpine Lodge",
     description:
       "Plan a cross-country ski or snowshoe weekend with Alpine Lodge in Davis, about 20 minutes from White Grass Ski Touring Center.",
@@ -291,12 +358,15 @@ export const experiences = [
   {
     slug: "nrocks-via-ferrata-lodging",
     title: "NROCKS Via Ferrata",
+    heroTitle: "Davis lodging for NROCKS Via Ferrata day trips",
     eyebrow: "Guided climbing & zip lines",
+    proximity: "daytrip",
+    seasonTag: "warm",
     seoTitle: "Lodging Near NROCKS Via Ferrata | Alpine Lodge Davis WV",
     description:
       "Stay at Alpine Lodge in Davis, WV, about an hour from NROCKS Outdoor Adventures, home of the Via Ferrata, zip line canopy tour, and guided rock climbing.",
-    image: "/images/alpine-lodge-local-view.jpg",
-    alt: "Open mountain meadow near Davis, West Virginia",
+    image: "/images/dolly-sods-autumn-road.jpg",
+    alt: "Potomac Highlands mountain road on the drive from Davis toward NROCKS",
     distance: "about 1 hour from Alpine Lodge",
     budget: "Paid guided adventure; reserve ahead",
     bestFor: ["via ferrata", "climbing", "zip lines", "groups", "bucket-list days"],
@@ -315,12 +385,15 @@ export const experiences = [
   {
     slug: "cheat-river-rafting-lodging",
     title: "Cheat River Rafting",
+    heroTitle: "Davis basecamp for Cheat River whitewater rafting",
     eyebrow: "Whitewater & river days",
+    proximity: "daytrip",
+    seasonTag: "warm",
     seoTitle: "Lodging Near Cheat River Rafting | Alpine Lodge Davis WV",
     description:
       "Stay at Alpine Lodge in Davis, WV, about an hour and a quarter from Cheat River Outfitters in Albright, home of guided Cheat Canyon and Cheat Narrows whitewater rafting.",
-    image: "/images/alpine-lodge-exterior.jpg",
-    alt: "Alpine Lodge exterior on Sawmill Lane in Davis, West Virginia",
+    image: "/images/fly-fishing-blackwater-river.jpg",
+    alt: "West Virginia mountain river water near Davis",
     distance: "about 1 hour 15 minutes from Alpine Lodge",
     budget: "Paid guided trip; reserve ahead",
     bestFor: ["whitewater rafting", "groups", "adventure days", "spring trips", "families on the Narrows"],
@@ -339,7 +412,10 @@ export const experiences = [
   {
     slug: "mountain-biking-davis-wv",
     title: "World Class Mountain Biking",
+    heroTitle: "Mountain biking basecamp across from Blackwater Bikes",
     eyebrow: "Trails & bike weekends",
+    proximity: "local",
+    seasonTag: "warm",
     seoTitle: "Lodging Near World Class Mountain Biking | Alpine Lodge Davis WV",
     description:
       "Stay at Alpine Lodge in Davis, WV, directly across the street from Blackwater Bikes and minutes from the Canaan Valley, Plantation Trail, and Blackwater Falls singletrack that made this area a mountain biking destination.",
@@ -364,12 +440,15 @@ export const experiences = [
   {
     slug: "dolly-sods-weekend",
     title: "Dolly Sods Weekend",
+    heroTitle: "Davis lodging for a Dolly Sods Wilderness weekend",
     eyebrow: "Big views & wild terrain",
+    proximity: "daytrip",
+    seasonTag: "warm",
     seoTitle: "Dolly Sods Weekend Lodging Near Davis WV | Alpine Lodge",
     description:
       "Make Alpine Lodge your Davis base for a Dolly Sods weekend with hiking, scenic drives, big views, and a room in town before and after the trail day.",
-    image: "/images/alpine-lodge-property.jpeg",
-    alt: "Forested mountain property at Alpine Lodge in Davis, West Virginia",
+    image: "/images/dolly-sods-autumn-road.jpg",
+    alt: "Misty autumn forest road in Dolly Sods Wilderness",
     distance: "drive times vary by trailhead and road conditions",
     budget: "Free outdoor adventure with planning required",
     bestFor: ["hiking", "photography", "scenic drives", "experienced outdoors visitors"],
@@ -389,7 +468,10 @@ export const experiences = [
   {
     slug: "thomas-wv-music-food",
     title: "Thomas, WV Music & Food",
+    heroTitle: "Stay 10 minutes from Thomas music, food & galleries",
     eyebrow: "Small-town nights out",
+    proximity: "local",
+    seasonTag: "all-year",
     seoTitle: "Stay Near Thomas WV Music, Food & The Purple Fiddle | Alpine Lodge",
     description:
       "Stay in Davis at Alpine Lodge, about 10 minutes from Thomas, WV music, galleries, restaurants, shops, and The Purple Fiddle.",
@@ -413,12 +495,15 @@ export const experiences = [
   {
     slug: "hiking-near-davis-wv",
     title: "Hiking Near Davis, WV",
+    heroTitle: "Davis lodging close to Tucker County hiking trails",
     eyebrow: "Trails close to town",
+    proximity: "local",
+    seasonTag: "warm",
     seoTitle: "Hiking Near Davis WV | Budget Lodging at Alpine Lodge",
     description:
       "Find Davis, WV lodging near Blackwater Falls trails, Canaan Valley paths, Dolly Sods, and Monongahela National Forest outings.",
-    image: "/images/fly-fishing-blackwater-river.jpg",
-    alt: "Outdoor recreation near Davis, West Virginia",
+    image: "/images/alpine-lodge-property.jpeg",
+    alt: "Forested mountain ridge landscape near Davis, West Virginia",
     distance: "trail options from minutes away to longer scenic drives",
     budget: "Mostly free outdoor days",
     bestFor: ["hiking", "families", "couples", "solo travelers", "fall color"],
@@ -437,7 +522,10 @@ export const experiences = [
   {
     slug: "pet-friendly-lodging-davis-wv",
     title: "Pet-Friendly Davis, WV",
+    heroTitle: "Pet-friendly rooms in central Davis, WV",
     eyebrow: "Bring the dog",
+    proximity: "local",
+    seasonTag: "all-year",
     seoTitle: "Pet-Friendly Lodging in Davis WV | Alpine Lodge",
     description:
       "Alpine Lodge offers designated pet-friendly rooms in Davis for travelers visiting Blackwater Falls, Canaan Valley, Thomas, and nearby trails.",
@@ -503,8 +591,8 @@ export const tripGuides = [
     seoTitle: "Affordable Ski Weekend Near Timberline Mountain | Alpine Lodge",
     description:
       "Use Alpine Lodge for a Davis, WV ski weekend near Timberline Mountain, Canaan Valley, and White Grass without making lodging the biggest line item.",
-    image: "/images/alpine-lodge-three-bed-room-2.jpg",
-    alt: "Three-bed Alpine Lodge guest room with flat-screen television",
+    image: "/images/white-grass-ski-touring.jpg",
+    alt: "Snowy ski trails near Davis and Canaan Valley, West Virginia",
     audience: "Skiers, snowboarders, Nordic skiers, and groups trying to keep the trip affordable.",
     days: [
       {
@@ -539,8 +627,8 @@ export const tripGuides = [
     seoTitle: "Rainy Day Things To Do Near Davis WV | Alpine Lodge Guide",
     description:
       "A rainy-day guide for Davis and Thomas visitors staying at Alpine Lodge, with food, music, shops, galleries, scenic drives, and indoor resets.",
-    image: "/images/alpine-lodge-office.jpg",
-    alt: "Alpine Lodge office in Davis, West Virginia",
+    image: "/images/thomas-west-virginia-east-avenue.jpg",
+    alt: "Historic brick storefronts along East Avenue in Thomas, West Virginia",
     audience: "Visitors who still want a good trip when the weather changes.",
     days: [
       {
@@ -862,7 +950,7 @@ export function lodgingBusinessCore() {
     url: canonicalSiteUrl(),
     telephone: site.phone,
     email: site.email,
-    image: canonicalUrl("/images/alpine-lodge-exterior.jpg"),
+    image: canonicalUrl("/images/alpine-lodge-property.jpeg"),
     priceRange: "Rooms from $99 on select dates",
     checkinTime: "16:00",
     checkoutTime: "11:00",

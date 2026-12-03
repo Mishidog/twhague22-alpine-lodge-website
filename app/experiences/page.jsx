@@ -1,4 +1,5 @@
-import { ExperienceCard } from "@/components/ExperienceCard";
+import { ExperiencesBrowser } from "@/components/ExperiencesBrowser";
+import { ExternalLinkCard } from "@/components/ExternalLinkCard";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
 import { experiences, pageMetadata, partnerLinks } from "@/data/site";
@@ -14,41 +15,37 @@ export default function ExperiencesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Explore from Alpine Lodge"
         title="Things to do near Davis, WV when the room is not the whole trip."
-        copy="Use Alpine Lodge as the Davis base for waterfalls, ski areas, trails, food, music, scenic drives, and pet-friendly mountain weekends."
+        copy="Use Alpine Lodge as your Davis base for waterfalls, ski areas, trails, food, music, scenic drives, and pet-friendly mountain weekends."
         image="/images/blackwater-falls.jpg"
         alt="Blackwater Falls near Alpine Lodge in Davis, WV"
+        primary="Reserve Your Room"
         secondaryHref="/trip-guides"
         secondary="View Trip Guides"
       />
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Experience pages"
             title="Choose the trip first. Book the room around it."
-            copy="Each page gives visitors the details they actually compare: drive time, likely cost level, best season, official links, and why Davis works as the base."
+            copy="Filter by distance or season to compare drive time, likely cost, official operator links, and why Davis works as the base."
           />
-          <div className="card-grid">
-            {experiences.map((item) => (
-              <ExperienceCard key={item.slug} item={item} />
-            ))}
-          </div>
+          <ExperiencesBrowser items={experiences} />
         </div>
       </section>
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="Official planning links"
-            title="Check changing details before you go."
-            copy="Hours, prices, tickets, road access, trail conditions, and weather can change. Use these official sites for the current details."
+            title="Check changing details with official operators before you go."
+            copy="Hours, prices, tickets, road access, trail conditions, and weather can change. Use these official links for current day-of info."
           />
-          <div className="partner-pill-grid">
+          <div className="link-grid">
             {partnerLinks.map((item) => (
-              <a href={item.href} key={item.href} target="_blank" rel="noopener noreferrer">
-                <strong>{item.name}</strong>
-                <span>{item.type}</span>
-              </a>
+              <ExternalLinkCard
+                key={item.href}
+                href={item.href}
+                label={item.type}
+                name={item.name}
+              />
             ))}
           </div>
         </div>

@@ -43,10 +43,10 @@ export const metadata = {
     siteName: "Alpine Lodge",
     images: [
       {
-        url: "/images/alpine-lodge-exterior.jpg",
-        width: 1200,
-        height: 780,
-        alt: "Alpine Lodge in Davis, West Virginia"
+        url: "/images/alpine-lodge-property.jpeg",
+        width: 1440,
+        height: 1080,
+        alt: "Mountain landscape near Alpine Lodge in Davis, West Virginia"
       }
     ],
     locale: "en_US",
@@ -57,7 +57,7 @@ export const metadata = {
     title: "Alpine Lodge | Davis, WV Basecamp Lodging",
     description:
       "Rooms from $99 on select dates near Blackwater Falls, Canaan Valley, Timberline Mountain, White Grass, and Thomas.",
-    images: ["/images/alpine-lodge-exterior.jpg"]
+    images: ["/images/alpine-lodge-property.jpeg"]
   }
 };
 
@@ -65,9 +65,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <JsonLd data={lodgingJsonLd()} />
         <Header />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <CookieNotice />
         <AnalyticsGate />

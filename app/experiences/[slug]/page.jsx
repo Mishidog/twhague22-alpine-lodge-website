@@ -4,6 +4,7 @@ import { BookingButton } from "@/components/BookingButton";
 import { ExperienceCard } from "@/components/ExperienceCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { SectionIntro } from "@/components/SectionIntro";
 import { canonicalUrl, experiences, pageMetadata } from "@/data/site";
 
 export function generateStaticParams() {
@@ -26,12 +27,27 @@ export async function generateMetadata({ params }) {
   });
 }
 
+function getRelatedExperiences(current) {
+  const currentTags = new Set(current.bestFor || []);
+  return experiences
+    .filter((exp) => exp.slug !== current.slug)
+    .map((exp) => {
+      const overlap = (exp.bestFor || []).filter((tag) => currentTags.has(tag)).length;
+      const seasonBonus = exp.seasonTag === current.seasonTag ? 1 : 0;
+      const proxBonus = exp.proximity === current.proximity ? 0.5 : 0;
+      return { exp, score: overlap * 2 + seasonBonus + proxBonus };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((entry) => entry.exp);
+}
+
 export default async function ExperienceDetailPage({ params }) {
   const { slug } = await params;
   const item = experiences.find((experience) => experience.slug === slug);
   if (!item) notFound();
 
-  const related = experiences.filter((experience) => experience.slug !== item.slug).slice(0, 3);
+  const related = getRelatedExperiences(item);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TouristDestination",
@@ -46,18 +62,22 @@ export default async function ExperienceDetailPage({ params }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow={item.eyebrow}
-        title={`${item.title} from Alpine Lodge`}
+        breadcrumb={[
+          { label: "Experiences", href: "/experiences" },
+          { label: item.title }
+        ]}
+        title={item.heroTitle || item.title}
         copy={item.description}
         image={item.image}
         alt={item.alt}
+        primary="Reserve Your Room"
         secondaryHref="/trip-planner"
         secondary="Ask The Planner"
       />
       <section className="section">
         <div className="container detail-layout">
           <article className="detail-article">
-            <p className="eyebrow">Why it works from Alpine Lodge</p>
+            <h2>Why Davis works as your base</h2>
             {item.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -66,7 +86,7 @@ export default async function ExperienceDetailPage({ params }) {
               {item.tips.map((tip) => (
                 <li key={tip}>
                   <CheckCircle2 aria-hidden="true" size={18} />
-                  {tip}
+                  <span>{tip}</span>
                 </li>
               ))}
             </ul>
@@ -88,21 +108,23 @@ export default async function ExperienceDetailPage({ params }) {
               <span>Good for</span>
               <strong>{item.bestFor.join(", ")}</strong>
             </div>
-            <a className="button button-secondary" href={item.officialLink} target="_blank" rel="noopener noreferrer">
-              Official Details
+            <BookingButton>Reserve Your Room</BookingButton>
+            <a
+              className="button button-secondary"
+              href={item.officialLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Official Details</span>
               <ExternalLink aria-hidden="true" size={16} />
             </a>
-            <BookingButton>Stay Nearby</BookingButton>
           </aside>
         </div>
       </section>
       <section className="section section-muted">
         <div className="container">
-          <div className="section-intro">
-            <p className="eyebrow">Keep planning</p>
-            <h2>More ways to use Alpine Lodge as the Davis base.</h2>
-          </div>
-          <div className="card-grid three">
+          <SectionIntro title="More ways to use Alpine Lodge as your Davis base." />
+          <div className="card-grid">
             {related.map((experience) => (
               <ExperienceCard key={experience.slug} item={experience} />
             ))}

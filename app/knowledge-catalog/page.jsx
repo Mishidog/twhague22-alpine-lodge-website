@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { BookingButton, SecondaryLink } from "@/components/BookingButton";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
@@ -14,22 +16,27 @@ import {
 } from "@/data/knowledgeCatalog.mjs";
 
 export const metadata = pageMetadata({
-  title: "Knowledge Catalog",
+  title: "Alpine Lodge Fact Sheet & Reference",
   description:
-    "Structured Alpine Lodge lodging, rate, amenity, policy, FAQ, and Davis WV trip-planning knowledge for guests, search engines, and AI tools.",
-  path: "/knowledge-catalog"
+    "Quick reference sheet for Alpine Lodge rooms, rate guidance, amenities, nearby attractions, pet-friendly lodging, and guest policies in Davis, WV.",
+  path: "/knowledge-catalog",
+  robots: { index: false, follow: true }
 });
 
 export default function KnowledgeCatalogPage() {
+  const policyFaqItems = policyKnowledge.map((policy) => ({
+    question: policy.name,
+    answer: policy.summary
+  }));
+
   return (
     <>
       <JsonLd data={lodgingCatalogJsonLd()} />
       <PageHero
-        eyebrow="Agent-readable lodge knowledge"
-        title="Alpine Lodge Knowledge Catalog"
-        copy="A structured source of truth for rooms, rate guidance, amenities, nearby attractions, pet-friendly lodging, policies, FAQs, and Davis trip planning."
-        image="/images/alpine-lodge-exterior.jpg"
-        alt="Alpine Lodge exterior in Davis, West Virginia"
+        compact
+        title="Alpine Lodge Fact Sheet & Quick Reference"
+        copy="Verified facts for rooms, rate guidance, amenities, nearby attractions, pet-friendly lodging, and guest policies."
+        primary="Check Live Rates"
         secondaryHref="/rates"
         secondary="View Rate Guidance"
       />
@@ -37,16 +44,15 @@ export default function KnowledgeCatalogPage() {
       <section className="section">
         <div className="container split">
           <div>
-            <p className="eyebrow">What this catalog does</p>
-            <h2>It helps people and AI systems understand the lodge without guessing.</h2>
+            <h2>Verified lodge facts in one place.</h2>
           </div>
           <div className="prose">
             <p>{knowledgeCatalog.organization.positioning}</p>
             <p>
-              The catalog does not replace the website design. It gives the site a clearer structured layer
-              for search, AI answer engines, trip planners, and future content updates.
+              Use this summary sheet to verify key stay details at a glance or pull
+              structured JSON and Markdown files for planning tools.
             </p>
-            <p className="fine-print">Catalog last updated: {catalogUpdated}.</p>
+            <p className="fine-print">Last updated: {catalogUpdated}.</p>
           </div>
         </div>
       </section>
@@ -54,20 +60,18 @@ export default function KnowledgeCatalogPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="Catalog sections"
-            title="The core lodging facts are now grouped into machine-readable categories."
-            copy="These are the facts guests tend to ask for before they book: room basics, rate guidance, activities, policies, and current-source guardrails."
+            title="Core lodging categories"
+            copy="Room basics, crew stays, pet-friendly options, and Davis-area basecamp facts."
           />
           <div className="card-grid">
             {lodgingServices.map((service) => (
-              <article key={service.id} className="amenity-proof-card">
-                <div>
-                  <h3>{service.name}</h3>
-                  <p>{service.summary}</p>
-                  <Link className="text-link" href={service.url}>
-                    Related page
-                  </Link>
-                </div>
+              <article key={service.id} className="info-card">
+                <h3>{service.name}</h3>
+                <p>{service.summary}</p>
+                <Link className="text-link" href={service.url}>
+                  <span>View page</span>
+                  <ArrowRight aria-hidden="true" size={16} />
+                </Link>
               </article>
             ))}
           </div>
@@ -77,17 +81,14 @@ export default function KnowledgeCatalogPage() {
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Rate guidance"
-            title="Rates are explained clearly, but live pricing stays in the booking engine."
-            copy="The catalog keeps the public price signal clear while preventing stale or invented rate details."
+            title="Rate guidance"
+            copy="Public starting guidance is clear, while exact live pricing always stays on the direct booking page."
           />
-          <div className="card-grid">
+          <div className="card-grid card-grid-two">
             {rateKnowledge.map((item) => (
-              <article key={item.id} className="amenity-proof-card">
-                <div>
-                  <h3>{item.name}</h3>
-                  <p>{item.answer}</p>
-                </div>
+              <article key={item.id} className="info-card">
+                <h3>{item.name}</h3>
+                <p>{item.answer}</p>
               </article>
             ))}
           </div>
@@ -97,29 +98,19 @@ export default function KnowledgeCatalogPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="Policy facts"
-            title="Guest policies are grouped where answer engines can find them."
-            copy="This helps keep answers grounded in the site instead of letting outside tools infer details."
+            title="Guest policies"
+            copy="Confirmed check-in, office hours, cancellation, smoking, and pet policy summaries."
           />
-          <div className="faq-list">
-            {policyKnowledge.map((policy) => (
-              <details key={policy.id} open>
-                <summary>{policy.name}</summary>
-                <p>{policy.summary}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={policyFaqItems} defaultOpen />
         </div>
       </section>
 
       <section className="section">
         <div className="container booking-note">
           <div>
-            <p className="eyebrow">Machine-readable files</p>
-            <h2>Static files are available for crawlers and future workflows.</h2>
+            <h2>Structured reference files</h2>
             <p>
-              The catalog is also published as JSON and Markdown files so non-Google AI tools can parse it
-              without relying on visual page rendering.
+              Download or inspect the static JSON and Markdown files published alongside this page.
             </p>
             <div className="hero-actions">
               <SecondaryLink href="/catalog/knowledge-catalog.json">Catalog JSON</SecondaryLink>

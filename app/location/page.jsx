@@ -1,8 +1,16 @@
-import { Clock, ExternalLink, MapPinned } from "lucide-react";
+import { Clock, MapPinned } from "lucide-react";
 import { BookingButton } from "@/components/BookingButton";
+import { ExternalLinkCard } from "@/components/ExternalLinkCard";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
-import { distances, formattedAddress, localNews, mapUrl, pageMetadata, partnerLinks } from "@/data/site";
+import {
+  distances,
+  formattedAddress,
+  localNews,
+  mapUrl,
+  pageMetadata,
+  partnerLinks
+} from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Where Is Alpine Lodge? Davis WV Map & Drive Times",
@@ -15,38 +23,37 @@ export default function LocationPage() {
   return (
     <>
       <PageHero
-        eyebrow="Davis, WV location"
-        title="Stay in Davis, then choose the day from there."
-        copy="Alpine Lodge sits at 850 Sawmill Lane in Davis, West Virginia, close to waterfalls, ski areas, trails, food, music, and scenic drives."
+        title="Stay in central Davis, then choose the day from there."
+        copy="Alpine Lodge sits at 850 Sawmill Lane in Davis, West Virginia — minutes from waterfalls, ski areas, trails, food, music, and scenic drives."
         image="/images/downtown-davis-wv.jpeg"
         alt="Downtown Davis, West Virginia near Alpine Lodge"
+        primary="Reserve Your Room"
         secondaryHref="/experiences"
         secondary="Plan Experiences"
       />
       <section className="section">
         <div className="container location-panel">
           <div>
-            <p className="eyebrow">Address</p>
             <h2>{formattedAddress()}</h2>
             <p>
               Use Alpine Lodge as the Davis center point for Blackwater Falls,
               Canaan Valley, Timberline Mountain, White Grass, Thomas, and downtown Davis.
             </p>
             <div className="hero-actions">
+              <BookingButton>Reserve Your Room</BookingButton>
               <a
                 className="button button-secondary"
                 href={mapUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Map
+                Open Google Maps
               </a>
-              <BookingButton>Reserve Nearby</BookingButton>
             </div>
           </div>
           <div className="distance-list">
             {distances.map((item) => (
-              <div key={item.place} className="distance-row distance-row-wide">
+              <div key={item.place} className="distance-row">
                 <MapPinned aria-hidden="true" size={20} />
                 <div>
                   <strong>{item.place}</strong>
@@ -64,17 +71,17 @@ export default function LocationPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="Useful local links"
-            title="Confirm hours, prices, tickets, and conditions with the official source."
-            copy="Alpine Lodge helps frame the trip. Operators and official park resources provide the current day-of details."
+            title="Confirm hours, tickets, and conditions with the official source."
+            copy="Alpine Lodge helps frame the trip. Operators and park offices provide the current day-of details."
           />
           <div className="link-grid">
             {partnerLinks.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                <span>{link.type}</span>
-                <strong>{link.name}</strong>
-                <ExternalLink aria-hidden="true" size={17} />
-              </a>
+              <ExternalLinkCard
+                key={link.href}
+                href={link.href}
+                label={link.type}
+                name={link.name}
+              />
             ))}
           </div>
         </div>
@@ -82,17 +89,17 @@ export default function LocationPage() {
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Local news"
-            title="What Davis is talking about right now."
+            title="What Davis is talking about."
             copy={localNews.intro}
           />
-          <div className="link-grid">
+          <div className="link-grid link-grid-two">
             {localNews.items.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                <span>{link.type}</span>
-                <strong>{link.name}</strong>
-                <ExternalLink aria-hidden="true" size={17} />
-              </a>
+              <ExternalLinkCard
+                key={link.href}
+                href={link.href}
+                label={link.type}
+                name={link.name}
+              />
             ))}
           </div>
         </div>

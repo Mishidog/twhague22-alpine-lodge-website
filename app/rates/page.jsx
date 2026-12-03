@@ -1,14 +1,16 @@
+import { Mail, Phone } from "lucide-react";
 import { BookingButton } from "@/components/BookingButton";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
+import { StayEssentials } from "@/components/StayEssentials";
 import { rateKnowledge } from "@/data/knowledgeCatalog.mjs";
 import { pageMetadata, phoneTelHref, site } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Davis WV Hotel Rates from $99 | Book Direct",
   description:
-    "Alpine Lodge rooms from $99 on select dates in Davis, WV. Check current room rates, availability, pet-friendly options, and booking details through direct Cloudbeds reservations.",
+    "Alpine Lodge rooms from $99 on select dates in Davis, WV. Check current room rates, availability, pet-friendly options, and direct booking details.",
   path: "/rates"
 });
 
@@ -22,7 +24,7 @@ export default function RatesPage() {
         name: "How do I check current Alpine Lodge rates?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Use the direct Cloudbeds booking link to see current Alpine Lodge room rates, room types, and availability for your selected dates."
+          text: "Use the direct booking link to see current Alpine Lodge room rates, room types, and availability for your selected dates."
         }
       },
       {
@@ -48,30 +50,28 @@ export default function RatesPage() {
     <>
       <JsonLd data={faqJson} />
       <PageHero
-        eyebrow="Rates and direct booking"
+        compact
         title="Rooms from $99 on select dates, with live rates before you reserve."
-        copy="Rates change by date, availability, room type, season, and local demand. Use the direct booking page for current Alpine Lodge rates."
-        image="/images/alpine-lodge-king-room.jpg"
-        alt="King guest room at Alpine Lodge in Davis, West Virginia"
+        copy="Rates shift by date, room type, season, and local demand. Use direct booking for current Alpine Lodge pricing."
         primary="Check Live Rates"
         secondaryHref="/rooms"
-        secondary="View Rooms"
+        secondary="Compare Rooms"
       />
 
       <section className="section">
         <div className="container split">
           <div>
-            <p className="eyebrow">Short answer</p>
-            <h2>The booking engine is the current source for room price and availability.</h2>
+            <h2>Live pricing always comes from the direct booking page.</h2>
           </div>
           <div className="prose">
             <p>
-              Alpine Lodge can be a fair-priced Davis basecamp, with rooms from $99 on select dates.
-              The current rate depends on the dates, room type, availability, season, and local demand.
+              Alpine Lodge is a fair-priced Davis basecamp, with rooms from $99 on select dates.
+              Your exact rate depends on travel dates, room type, availability, season, and local
+              events.
             </p>
             <p>
-              For accurate pricing, guests should use the direct Cloudbeds reservation page rather than
-              old search snippets or third-party summaries.
+              For accurate pricing, check the live reservation page rather than cached search
+              snippets or third-party summaries.
             </p>
           </div>
         </div>
@@ -80,11 +80,10 @@ export default function RatesPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="What changes the rate"
-            title="The same room can price differently depending on the trip."
-            copy="These are the main factors guests should expect when comparing dates."
+            title="What changes the nightly rate."
+            copy="These are the factors that move pricing up or down across the year."
           />
-          <div className="amenity-grid">
+          <div className="drivers-grid">
             {rateKnowledge[0].drivers.map((driver) => (
               <div key={driver} className="amenity-item">
                 <span>{driver}</span>
@@ -95,20 +94,29 @@ export default function RatesPage() {
       </section>
 
       <section className="section">
-        <div className="container booking-note">
-          <div>
-            <p className="eyebrow">Direct reservations</p>
-            <h2>Check the live room options before you commit.</h2>
-            <p>
-              The booking page shows current Alpine Lodge availability and rates for the selected dates.
-              For pet-friendly rooms, group questions, or arrival questions, contact the lodge directly.
-            </p>
-            <p>
-              Phone: <a className="text-link" href={phoneTelHref()}>{site.phone}</a>
-              {" "} Email: <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>
-            </p>
+        <div className="container">
+          <StayEssentials />
+          <div className="booking-note booking-note-spaced">
+            <div>
+              <h2>Check live room options before you commit.</h2>
+              <p>
+                The direct booking page shows exact availability and rates for your dates.
+                For pet-friendly rooms, multi-room group rates, or late arrival questions,
+                contact the front desk directly.
+              </p>
+              <div className="inline-contact-actions">
+                <a className="text-link" href={phoneTelHref()}>
+                  <Phone aria-hidden="true" size={16} />
+                  {site.phone}
+                </a>
+                <a className="text-link" href={`mailto:${site.email}`}>
+                  <Mail aria-hidden="true" size={16} />
+                  {site.email}
+                </a>
+              </div>
+            </div>
+            <BookingButton>Check Live Rates</BookingButton>
           </div>
-          <BookingButton>Open Booking Site</BookingButton>
         </div>
       </section>
     </>

@@ -38,31 +38,38 @@ export default function PhotoCreditsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Image sources"
-        title="Photo credits"
-        copy="Destination images help visitors see the real places around Alpine Lodge. External photographs are credited here with their original source and license where available."
-        image="/images/dolly-sods-autumn-road.jpg"
-        alt="Misty autumn road in Dolly Sods Wilderness"
+        compact
+        title="Photo credits & attribution"
+        copy="External destination photographs used on the Alpine Lodge website are credited below with their original source and license."
+        primary="Reserve Now"
         secondaryHref="/experiences"
         secondary="View Experiences"
       />
       <section className="section">
-        <div className="container link-grid">
+        <div className="container card-grid">
           {credits.map((credit) => (
-            <article className="amenity-proof-card photo-credit-card" key={credit.title}>
-              <div>
-                <h2>{credit.title}</h2>
-                <p>Photo by {credit.creator}.</p>
-                <p>
-                  <a className="text-link" href={credit.source} target="_blank" rel="noopener noreferrer">
-                    Original Source <ExternalLink aria-hidden="true" size={16} />
-                  </a>
-                </p>
-                <p>
-                  <a className="text-link" href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">
-                    {credit.license} <ExternalLink aria-hidden="true" size={16} />
-                  </a>
-                </p>
+            <article className="info-card photo-credit-card" key={credit.title}>
+              <h2>{credit.title}</h2>
+              <p>Photo by {credit.creator}.</p>
+              <div className="photo-credit-links">
+                <a
+                  className="text-link"
+                  href={credit.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Original Source</span>
+                  <ExternalLink aria-hidden="true" size={16} />
+                </a>
+                <a
+                  className="text-link"
+                  href={credit.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{credit.license}</span>
+                  <ExternalLink aria-hidden="true" size={16} />
+                </a>
               </div>
             </article>
           ))}

@@ -1,5 +1,5 @@
 import { TripPlanner } from "@/components/TripPlanner";
-import { BookingButton } from "@/components/BookingButton";
+import { BookingButton, SecondaryLink } from "@/components/BookingButton";
 import { pageMetadata } from "@/data/site";
 
 export const metadata = pageMetadata({
@@ -15,13 +15,15 @@ export default function TripPlannerPage() {
   return (
     <>
       <section className="simple-page planner-hero">
-        <p className="eyebrow">Alpine trip planner</p>
         <h1>Ask for a Davis-area trip plan.</h1>
         <p>
-          Build a weekend around your dates, group, budget, pets, ski plans,
-          waterfalls, food, music, or rainy weather.
+          Build a weekend around waterfalls, skiing, biking, pets, food, music, or
+          rainy weather — then check live room rates when you are ready to book.
         </p>
-        <BookingButton>Reserve Your Basecamp</BookingButton>
+        <div className="hero-actions">
+          <BookingButton>Reserve Your Basecamp</BookingButton>
+          <SecondaryLink href="/trip-guides">Browse Trip Guides</SecondaryLink>
+        </div>
       </section>
       <section className="section section-muted">
         <div className="container">

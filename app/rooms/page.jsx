@@ -1,41 +1,48 @@
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
-import { BookingButton } from "@/components/BookingButton";
+import { BookingButton, SecondaryLink } from "@/components/BookingButton";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
-import { amenities, pageMetadata, rooms } from "@/data/site";
+import { StayEssentials } from "@/components/StayEssentials";
+import { amenityGroups, pageMetadata, rooms } from "@/data/site";
 
 const roomGallery = [
   {
     src: "/images/alpine-lodge-king-room.jpg",
-    alt: "King guest room at Alpine Lodge with a window and seating area"
+    alt: "King guest room at Alpine Lodge with a window and seating area",
+    caption: "King room with seating corner"
   },
   {
     src: "/images/alpine-lodge-king-room-2.jpg",
-    alt: "King guest room at Alpine Lodge with bedside lamps"
+    alt: "King guest room at Alpine Lodge with bedside lamps",
+    caption: "King room bedside layout"
   },
   {
     src: "/images/alpine-lodge-two-queen-room.jpg",
-    alt: "Two-bed guest room at Alpine Lodge with a table and chairs"
+    alt: "Two-queen guest room at Alpine Lodge with a table and chairs",
+    caption: "Two-queen room with table & chairs"
   },
   {
     src: "/images/alpine-lodge-queen-room.jpg",
-    alt: "Guest room at Alpine Lodge with a bed and work table"
+    alt: "Guest room at Alpine Lodge with a bed and work table",
+    caption: "Queen room with work table"
   },
   {
     src: "/images/alpine-lodge-three-bed-room.jpg",
-    alt: "Spacious Alpine Lodge guest room with three beds"
+    alt: "Spacious Alpine Lodge guest room with three beds",
+    caption: "Three-bed group room layout"
   },
   {
     src: "/images/alpine-lodge-three-bed-room-2.jpg",
-    alt: "Three-bed Alpine Lodge guest room with flat-screen television"
+    alt: "Three-bed Alpine Lodge guest room with flat-screen television",
+    caption: "Three-bed room with TV & storage"
   }
 ];
 
 export const metadata = pageMetadata({
   title: "Davis WV Hotel Rooms & Amenities",
   description:
-    "Book Davis, WV rooms at Alpine Lodge with private bathroom, refrigerator, flat-screen TV, Wi-Fi, DirecTV, and designated pet-friendly options.",
+    "Compare King, Two-Queen, and Three-Bed rooms at Alpine Lodge in Davis, WV with private bathroom, refrigerator, flat-screen TV, Wi-Fi, DirecTV, and designated pet-friendly options.",
   path: "/rooms"
 });
 
@@ -43,78 +50,107 @@ export default function RoomsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Rooms at Alpine Lodge"
-        title="A Davis room for people who came to explore."
-        copy="Private bathroom, refrigerator, flat-screen TV, Wi-Fi, DirecTV, and designated pet-friendly rooms give travelers the essentials between mountain days."
+        title="King, Two-Queen, and Three-Bed rooms in Davis."
+        copy="Private bathroom, refrigerator, flat-screen TV, Wi-Fi, DirecTV, and designated pet-friendly options give travelers the essentials between mountain days."
         image="/images/alpine-lodge-king-room.jpg"
         alt="King guest room at Alpine Lodge in Davis, West Virginia"
-        secondaryHref="/faq"
-        secondary="Read FAQs"
+        primary="Check Room Availability"
+        secondaryHref="/rates"
+        secondary="See Rate Guidance"
       />
+
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="What to expect"
-            title="The room details travelers check first."
-            copy="Alpine Lodge keeps the stay focused on the basics visitors use before and after waterfalls, ski days, trail time, and evenings in Davis or Thomas."
+            title="Compare room setups."
+            copy="Exact layouts and availability vary by date. Select your preferred room type and pet-friendly option directly on the live booking page."
           />
-          <div className="amenity-grid">
-            {amenities.map((item) => (
-              <div key={item} className="amenity-item">
-                <CheckCircle2 aria-hidden="true" size={19} />
-                <span>{item}</span>
+          <div className="room-detail-grid">
+            {rooms.map((room) => (
+              <article key={room.title} className="room-detail">
+                <div className="room-detail-image">
+                  <Image
+                    src={room.image}
+                    alt={room.alt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  />
+                </div>
+                <div className="room-detail-copy">
+                  <p className="room-bed-meta">{room.bedSummary}</p>
+                  <h3>{room.title}</h3>
+                  <p>{room.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="container">
+          <SectionIntro
+            title="What comes with your stay."
+            copy="Organized by what is inside every room, what is available on property, and how direct booking works."
+          />
+          <div className="amenity-buckets">
+            {amenityGroups.map((group) => (
+              <div key={group.title} className="amenity-bucket">
+                <h3>{group.title}</h3>
+                <ul className="check-list">
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 aria-hidden="true" size={18} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="section section-muted">
-        <div className="container room-detail-grid">
-          {rooms.map((room) => (
-            <article key={room.title} className="room-detail">
-              <div className="room-detail-image">
-                <Image src={room.image} alt={room.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
-              </div>
-              <div>
-                <h2>{room.title}</h2>
-                <p>{room.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+
       <section className="section room-gallery-section">
         <div className="container">
           <SectionIntro
-            eyebrow="A closer look"
-            title="Rooms for a quick overnight or a whole mountain weekend."
-            copy="Room layouts and bedding vary. Check the live booking page for the available room type and current details for your dates."
+            title="Inside the rooms."
+            copy="Honest views of the beds, seating, and layouts. Check the live booking page for the exact room type available on your dates."
           />
           <div className="room-gallery">
-            {roomGallery.map((image, index) => (
-              <figure key={image.src} className={`room-gallery-image room-gallery-image-${index + 1}`}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
+            {roomGallery.map((image) => (
+              <figure key={image.src} className="room-gallery-card">
+                <div className="room-gallery-media">
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  />
+                </div>
+                <figcaption>{image.caption}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="container booking-note">
-          <div>
-            <p className="eyebrow">Direct booking</p>
-            <h2>Check current rates and availability through Alpine Lodge reservations.</h2>
-            <p>
-              For pet-friendly rooms, group questions, early check-in requests, and
-              current policies, reserve directly or contact the lodge before arrival.
-            </p>
+
+      <section className="section section-muted">
+        <div className="container">
+          <StayEssentials />
+          <div className="booking-note booking-note-spaced">
+            <div>
+              <h2>Check current room availability and live rates.</h2>
+              <p>
+                For pet-friendly rooms, group questions, or late arrival coordination,
+                reserve directly or contact the front desk before arrival.
+              </p>
+            </div>
+            <div className="hero-actions">
+              <BookingButton>Check Availability</BookingButton>
+              <SecondaryLink href="/faq">Read Full FAQ</SecondaryLink>
+            </div>
           </div>
-          <BookingButton>Check Availability</BookingButton>
         </div>
       </section>
     </>

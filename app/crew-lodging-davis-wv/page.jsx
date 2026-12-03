@@ -1,10 +1,13 @@
-import { CheckCircle2, Phone } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { BookingButton } from "@/components/BookingButton";
+import { CrewInquiryForm } from "@/components/CrewInquiryForm";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { ReviewCard } from "@/components/ReviewCard";
 import { SectionIntro } from "@/components/SectionIntro";
-import { guestQuotes, pageMetadata, phoneTelHref, site } from "@/data/site";
+import { StayEssentials } from "@/components/StayEssentials";
+import { guestQuotes, pageMetadata } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Crew & Extended-Stay Lodging in Davis WV",
@@ -28,7 +31,7 @@ const crewFaqs = [
   {
     question: "Does Alpine Lodge accommodate contractors and work crews?",
     answer:
-      "Yes. Contractors, crews, and traveling workers can call Alpine Lodge to discuss room availability and group booking options for work in the Davis and Tucker County area."
+      "Yes. Contractors, crews, and traveling workers can call Alpine Lodge (304-259-5245, office hours 3pm–8pm) or send an inquiry with work dates and room count to discuss group booking options."
   },
   {
     question: "What room amenities are useful for a longer work stay?",
@@ -38,17 +41,16 @@ const crewFaqs = [
   {
     question: "Are special group rates available for crews?",
     answer:
-      "Group booking options are available. Call Alpine Lodge with the work dates, number of rooms, and expected length of stay to discuss current options."
+      "Group booking options are available. Call or email Alpine Lodge with the work dates, number of rooms, and expected length of stay to discuss current options."
   },
   {
     question: "How do I check current rates and availability?",
     answer:
-      "Use the direct Cloudbeds booking page for live public rates and availability, or call Alpine Lodge to discuss a multi-room crew stay."
+      "Use the direct booking page for live public rates and single-room availability, or reach the lodge directly to coordinate a multi-room crew stay."
   }
 ];
 
 export default function CrewLodgingPage() {
-  const phoneHref = phoneTelHref();
   const workStayQuote = guestQuotes.find((quote) => quote.segment === "work");
   const faqJson = {
     "@context": "https://schema.org",
@@ -67,32 +69,29 @@ export default function CrewLodgingPage() {
     <>
       <JsonLd data={faqJson} />
       <PageHero
-        eyebrow="Crew lodging in Davis, West Virginia"
-        title="Crew rooms without the housing headache."
-        copy="A practical Davis base for contractors, project teams, and traveling workers who need the essentials handled between workdays."
+        title="Crew rooms in Davis without the housing headache."
+        copy="A practical base for contractors, project teams, and traveling workers who need Wi-Fi, fridges, laundry, and straightforward multi-room booking."
         image="/images/alpine-lodge-two-queen-room.jpg"
-        alt="Two-bed guest room at Alpine Lodge for crews working near Davis, West Virginia"
+        alt="Two-queen guest room at Alpine Lodge for crews working near Davis, West Virginia"
         primary="Check Live Availability"
-        secondaryHref="/contact"
-        secondary="Contact The Lodge"
+        secondaryHref="#crew-inquiry"
+        secondary="Request Crew Rooms"
       />
 
       <section className="section">
         <div className="container split">
           <div>
-            <p className="eyebrow">The short answer</p>
             <h2>Working near Davis, Thomas, Canaan Valley, or Tucker County?</h2>
           </div>
           <div className="prose">
             <p>
               Alpine Lodge gives crews a straightforward place to stay between
-              workdays. Rooms include the practical basics workers use, and the lodge
-              can discuss group booking options by phone.
+              workdays. Choose from King, Two-Queen, and Three-Bed room layouts
+              depending on whether crew members are solo or sharing rooms.
             </p>
             <p>
               Public room rates start at $99 on select dates. Current rates, room types,
-              and availability depend on the dates and should be confirmed through
-              direct booking or with the lodge.
+              and multi-room options depend on your dates and stay length.
             </p>
           </div>
         </div>
@@ -101,9 +100,8 @@ export default function CrewLodgingPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            eyebrow="Useful between shifts"
             title="The work-stay basics are already here."
-            copy="A private room, a place to keep food and drinks cold, and simple property amenities for resetting after the workday."
+            copy="A private room, a place to keep food and drinks cold, and simple property amenities for resetting after the shift."
           />
           <div className="amenity-grid">
             {crewAmenities.map((amenity) => (
@@ -116,13 +114,21 @@ export default function CrewLodgingPage() {
         </div>
       </section>
 
+      <section className="section" id="crew-inquiry">
+        <div className="container">
+          <CrewInquiryForm heading="Booking several rooms for a crew?" />
+          <div className="contact-essentials-wrap">
+            <StayEssentials title="Check-in, office hours & arrival details" />
+          </div>
+        </div>
+      </section>
+
       {workStayQuote && (
-        <section className="section">
+        <section className="section section-muted">
           <div className="container">
             <SectionIntro
-              eyebrow="5/5 Google review from a business traveler"
-              title="A work stay described as quiet and a great value."
-              copy="The reviewer had planned a two-week stay for work before the job was cut short."
+              title="A 5/5 Google review from a multi-week work traveler."
+              copy="From a business traveler who planned a two-week work stay at Alpine Lodge."
             />
             <div className="review-grid review-grid-single">
               <ReviewCard quote={workStayQuote} />
@@ -132,46 +138,19 @@ export default function CrewLodgingPage() {
       )}
 
       <section className="section">
-        <div className="container booking-note">
-          <div>
-            <p className="eyebrow">Booking several rooms?</p>
-            <h2>Call with the dates, room count, and expected length of stay.</h2>
-            <p>
-              The lodge can confirm current availability and discuss group booking
-              options. For a single room, the direct booking page is the fastest way
-              to see live rates.
-            </p>
-            <p>
-              <a className="text-link" href={phoneHref}>
-                <Phone aria-hidden="true" size={17} />
-                {site.phone}
-              </a>
-            </p>
-          </div>
-          <div className="hero-actions">
-            <a className="button button-secondary" href={phoneHref}>Call The Lodge</a>
-            <BookingButton>Check Live Rates</BookingButton>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-muted">
         <div className="container faq-teaser">
           <div>
-            <p className="eyebrow">Crew stay FAQ</p>
             <h2>Clear answers for the person booking the rooms.</h2>
             <p>
               Confirm current dates, rates, policies, and room availability before
               committing a crew to the stay.
             </p>
+            <div className="hero-actions">
+              <BookingButton>Check Live Rates</BookingButton>
+            </div>
           </div>
-          <div className="faq-list compact-faq">
-            {crewFaqs.map((faq) => (
-              <details key={faq.question}>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
+          <div className="compact-faq">
+            <FaqAccordion items={crewFaqs} />
           </div>
         </div>
       </section>
