@@ -13,7 +13,7 @@ import {
   tripGuides
 } from "./site.js";
 
-export const catalogUpdated = "2026-07-10";
+export const catalogUpdated = "2026-12-04";
 
 export const lodgingServices = [
   {

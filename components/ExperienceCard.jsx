@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, WalletCards } from "lucide-react";
+import { slugifyHeading } from "@/data/site";
 
 export function ExperienceCard({
   item,
@@ -17,7 +18,7 @@ export function ExperienceCard({
         <Image src={item.image} alt={item.alt || item.title} fill sizes={sizes} />
       </div>
       <div className="card-body">
-        <h3>{item.title}</h3>
+        <h3 id={slugifyHeading(item.title)}>{item.title}</h3>
         {!compact && <p>{item.description}</p>}
         {item.distance && (
           <div className="meta-row">

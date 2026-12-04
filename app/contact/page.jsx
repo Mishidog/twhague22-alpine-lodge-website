@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { BookingButton } from "@/components/BookingButton";
 import { CrewInquiryForm } from "@/components/CrewInquiryForm";
+import { PageFreshness } from "@/components/PageFreshness";
 import { PageHero } from "@/components/PageHero";
 import { StayEssentials } from "@/components/StayEssentials";
 import { formattedAddress, mapUrl, pageMetadata, phoneTelHref, site } from "@/data/site";
@@ -45,8 +46,19 @@ export default function ContactPage() {
             </a>
           </div>
 
+          <div className="late-arrival-note">
+            <h2 id="arriving-after-8pm-check-in">Arriving after 8:00pm office hours?</h2>
+            <p>
+              Standard check-in starts at 4:00pm and the Alpine Lodge office is staffed from
+              3:00pm to 8:00pm. If your drive into Davis will arrive after 8:00pm—common for
+              Friday-night ski trips or late work shifts—call{" "}
+              <a href={phoneTelHref()}>{site.phone}</a> earlier in the day so the front desk
+              can coordinate your check-in.
+            </p>
+          </div>
+
           <div className="contact-essentials-wrap">
-            <StayEssentials title="Office hours, check-in & arrival info" />
+            <StayEssentials id="contact-stay-essentials" title="Office hours, check-in & arrival info" />
           </div>
         </div>
       </section>
@@ -58,14 +70,19 @@ export default function ContactPage() {
       </section>
 
       <section className="section">
-        <div className="container booking-note">
-          <div>
-            <h2>For single-room rates and availability, use the live booking page.</h2>
-            <p>
-              The Reserve Now button opens Alpine Lodge direct reservations in a new tab.
-            </p>
+        <div className="container">
+          <div className="booking-note">
+            <div>
+              <h2 id="single-room-live-rates">
+                For single-room rates and availability, use the live booking page.
+              </h2>
+              <p>
+                The Reserve Now button opens Alpine Lodge direct reservations in a new tab.
+              </p>
+            </div>
+            <BookingButton>Reserve Now</BookingButton>
           </div>
-          <BookingButton>Reserve Now</BookingButton>
+          <PageFreshness path="/contact" title="Contact Alpine Lodge, Davis WV" />
         </div>
       </section>
     </>

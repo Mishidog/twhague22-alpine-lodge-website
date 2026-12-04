@@ -1,5 +1,6 @@
 import { FaqBrowser } from "@/components/FaqBrowser";
 import { JsonLd } from "@/components/JsonLd";
+import { PageFreshness } from "@/components/PageFreshness";
 import { PageHero } from "@/components/PageHero";
 import { faqGroups, faqs, pageMetadata } from "@/data/site";
 
@@ -35,6 +36,7 @@ export default function FaqPage() {
       <section className="section">
         <div className="container">
           <FaqBrowser groups={faqGroups} />
+          <PageFreshness path="/faq" title="Davis WV Hotel FAQ: Pets, Wi-Fi & Policies | Alpine Lodge" />
         </div>
       </section>
     </>

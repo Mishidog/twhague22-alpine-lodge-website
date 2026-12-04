@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { BookingButton, SecondaryLink } from "@/components/BookingButton";
+import { PageFreshness } from "@/components/PageFreshness";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
 import { StayEssentials } from "@/components/StayEssentials";
-import { amenityGroups, pageMetadata, rooms } from "@/data/site";
+import { amenityGroups, pageMetadata, rooms, slugifyHeading } from "@/data/site";
 
 const roomGallery = [
   {
@@ -39,6 +40,30 @@ const roomGallery = [
   }
 ];
 
+const roomSpecRows = [
+  {
+    type: "King Room",
+    beds: "1 King bed",
+    bestFor: "Solo travelers, couples, single-occupancy work stays",
+    essentials: "Private bath, refrigerator, flat-screen TV, DirecTV, free Wi-Fi",
+    pets: "Designated rooms only — confirm when booking"
+  },
+  {
+    type: "Two-Queen Room",
+    beds: "2 Queen beds",
+    bestFor: "Friends, families, crew teammates, dog-friendly road trips",
+    essentials: "Private bath, refrigerator, flat-screen TV, DirecTV, free Wi-Fi",
+    pets: "Designated rooms only — confirm when booking"
+  },
+  {
+    type: "Three-Bed Group Room",
+    beds: "3 beds",
+    bestFor: "Ski groups, mountain biking crews, families sharing one base",
+    essentials: "Private bath, refrigerator, flat-screen TV, DirecTV, free Wi-Fi",
+    pets: "Confirm current availability with front desk"
+  }
+];
+
 export const metadata = pageMetadata({
   title: "Davis WV Hotel Rooms & Amenities",
   description:
@@ -62,6 +87,7 @@ export default function RoomsPage() {
       <section className="section">
         <div className="container">
           <SectionIntro
+            id="compare-room-setups"
             title="Compare room setups."
             copy="Exact layouts and availability vary by date. Select your preferred room type and pet-friendly option directly on the live booking page."
           />
@@ -78,11 +104,43 @@ export default function RoomsPage() {
                 </div>
                 <div className="room-detail-copy">
                   <p className="room-bed-meta">{room.bedSummary}</p>
-                  <h3>{room.title}</h3>
+                  <h3 id={slugifyHeading(room.title)}>{room.title}</h3>
                   <p>{room.description}</p>
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="spec-table-block">
+            <h2 id="room-comparison-table">Room specifications at a glance</h2>
+            <p className="spec-table-intro">
+              Every room at Alpine Lodge (850 Sawmill Lane, Davis, WV) is smoke-free and includes a
+              private bathroom, in-room refrigerator, flat-screen TV with DirecTV, and free Wi-Fi.
+            </p>
+            <div className="table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Room Type</th>
+                    <th scope="col">Bed Setup</th>
+                    <th scope="col">Best Fit</th>
+                    <th scope="col">Included Essentials</th>
+                    <th scope="col">Pet-Friendly Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {roomSpecRows.map((row) => (
+                    <tr key={row.type}>
+                      <th scope="row">{row.type}</th>
+                      <td>{row.beds}</td>
+                      <td>{row.bestFor}</td>
+                      <td>{row.essentials}</td>
+                      <td>{row.pets}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -90,13 +148,14 @@ export default function RoomsPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
+            id="what-comes-with-your-stay"
             title="What comes with your stay."
             copy="Organized by what is inside every room, what is available on property, and how direct booking works."
           />
           <div className="amenity-buckets">
             {amenityGroups.map((group) => (
               <div key={group.title} className="amenity-bucket">
-                <h3>{group.title}</h3>
+                <h3 id={slugifyHeading(group.title)}>{group.title}</h3>
                 <ul className="check-list">
                   {group.items.map((item) => (
                     <li key={item}>
@@ -108,12 +167,62 @@ export default function RoomsPage() {
               </div>
             ))}
           </div>
+
+          <div className="tradeoff-panel">
+            <h2 id="when-not-to-book-alpine-lodge">
+              When Alpine Lodge is—and is not—the right fit
+            </h2>
+            <p className="spec-table-intro">
+              Honest trade-offs up front so you choose the lodging style that matches your trip.
+            </p>
+            <div className="tradeoff-grid">
+              <div className="tradeoff-col">
+                <h3 id="strong-fit-for-alpine-lodge">Strong fit if you want:</h3>
+                <ul className="check-list">
+                  <li>
+                    <CheckCircle2 aria-hidden="true" size={18} />
+                    <span>A clean, practical Davis room starting from $99 on select dates instead of resort pricing.</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 aria-hidden="true" size={18} />
+                    <span>Fast 2-to-20-minute access to downtown Davis, Blackwater Falls, Thomas, Timberline, and White Grass.</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 aria-hidden="true" size={18} />
+                    <span>Blackwater Bikes directly across the street and Driftland Ski Shop ~1/8 mile away.</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 aria-hidden="true" size={18} />
+                    <span>In-room refrigerator, private bath, Wi-Fi, on-site laundry, and ice for outdoor or work stays.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="tradeoff-col tradeoff-col-caveat">
+                <h3 id="when-to-book-elsewhere">Consider another option if you need:</h3>
+                <ul className="check-list check-list-caveat">
+                  <li>
+                    <XCircle aria-hidden="true" size={18} />
+                    <span>On-site breakfast or restaurant service—breakfast is not included and the former Sawmill Restaurant is permanently closed.</span>
+                  </li>
+                  <li>
+                    <XCircle aria-hidden="true" size={18} />
+                    <span>A 24-hour staffed front desk—the lodge office is open 3:00pm–8:00pm (arrivals after 8:00pm require calling 304-259-5245 ahead).</span>
+                  </li>
+                  <li>
+                    <XCircle aria-hidden="true" size={18} />
+                    <span>Slopeside ski-in/ski-out lodging, pools, hot tubs, or resort spa amenities.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="section room-gallery-section">
         <div className="container">
           <SectionIntro
+            id="inside-the-rooms"
             title="Inside the rooms."
             copy="Honest views of the beds, seating, and layouts. Check the live booking page for the exact room type available on your dates."
           />
@@ -137,13 +246,13 @@ export default function RoomsPage() {
 
       <section className="section section-muted">
         <div className="container">
-          <StayEssentials />
+          <StayEssentials id="room-stay-essentials" />
           <div className="booking-note booking-note-spaced">
             <div>
-              <h2>Check current room availability and live rates.</h2>
+              <h2 id="check-room-availability-rates">Check current room availability and live rates.</h2>
               <p>
-                For pet-friendly rooms, group questions, or late arrival coordination,
-                reserve directly or contact the front desk before arrival.
+                For pet-friendly rooms, group questions, or late arrival coordination after 8:00pm,
+                reserve directly or call 304-259-5245 during 3:00pm–8:00pm office hours.
               </p>
             </div>
             <div className="hero-actions">
@@ -151,6 +260,7 @@ export default function RoomsPage() {
               <SecondaryLink href="/faq">Read Full FAQ</SecondaryLink>
             </div>
           </div>
+          <PageFreshness path="/rooms" title="Davis WV Hotel Rooms & Amenities | Alpine Lodge" />
         </div>
       </section>
     </>

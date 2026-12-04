@@ -1,11 +1,19 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronRight } from "lucide-react";
 import { BookingButton, SecondaryLink } from "@/components/BookingButton";
 import { JsonLd } from "@/components/JsonLd";
-import { SectionIntro } from "@/components/SectionIntro";
-import { canonicalUrl, pageMetadata, site, tripGuides } from "@/data/site";
+import { PageFreshness } from "@/components/PageFreshness";
+import {
+  SITE_LAST_VERIFIED,
+  authoritativeGovLinks,
+  canonicalUrl,
+  pageMetadata,
+  site,
+  slugifyHeading,
+  tripGuides
+} from "@/data/site";
 
 export function generateStaticParams() {
   return tripGuides.map((item) => ({ slug: item.slug }));
@@ -41,12 +49,16 @@ export default async function TripGuideDetailPage({ params }) {
     description: guide.description,
     image: canonicalUrl(guide.image),
     url: canonicalUrl(`/trip-guides/${guide.slug}`),
+    datePublished: "2026-07-10",
+    dateModified: SITE_LAST_VERIFIED,
     author: {
       "@type": "Organization",
+      "@id": `${canonicalUrl()}/#hotel`,
       name: site.name
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${canonicalUrl()}/#hotel`,
       name: site.name
     }
   };
@@ -81,11 +93,52 @@ export default async function TripGuideDetailPage({ params }) {
           <aside>
             <p className="guide-aside-label">Best for</p>
             <p className="guide-audience">{guide.audience}</p>
+            <div className="guide-aside-links">
+              <p className="guide-aside-label">Official conditions</p>
+              <ul>
+                {authoritativeGovLinks.map((gov) => (
+                  <li key={gov.href}>
+                    <a href={gov.href} target="_blank" rel="noopener noreferrer">
+                      {gov.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </aside>
           <article>
+            {guide.tableRows && guide.tableRows.length > 0 && (
+              <section className="day-block">
+                <h2 id={slugifyHeading(guide.tableTitle)}>{guide.tableTitle}</h2>
+                <div className="table-scroll">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        {guide.tableColumns.map((col) => (
+                          <th scope="col" key={col}>
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {guide.tableRows.map((row) => (
+                        <tr key={row[0]}>
+                          <th scope="row">{row[0]}</th>
+                          {row.slice(1).map((cell, idx) => (
+                            <td key={`${row[0]}-${idx}`}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
             {guide.days.map((day) => (
               <section key={day.label} className="day-block">
-                <h2>{day.label}</h2>
+                <h2 id={slugifyHeading(day.label)}>{day.label}</h2>
                 <ol>
                   {day.items.map((item) => (
                     <li key={item}>{item}</li>
@@ -93,37 +146,47 @@ export default async function TripGuideDetailPage({ params }) {
                 </ol>
               </section>
             ))}
+
+            {guide.caveats && guide.caveats.length > 0 && (
+              <section className="day-block caveat-block">
+                <h2 id={slugifyHeading(guide.caveatsTitle)}>{guide.caveatsTitle}</h2>
+                <ul className="check-list check-list-caveat">
+                  {guide.caveats.map((caveat) => (
+                    <li key={caveat}>
+                      <AlertTriangle aria-hidden="true" size={18} />
+                      <span>{caveat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <div className="inline-cta">
-              <h2>Make Alpine Lodge your Davis room.</h2>
+              <h2 id="book-your-davis-base">Make Alpine Lodge your Davis room.</h2>
               <p>
                 Book the room in Davis, then use the rest of the budget for the
                 trip itself.
               </p>
               <BookingButton>Check Availability</BookingButton>
             </div>
+            <PageFreshness path={`/trip-guides/${guide.slug}`} title={guide.title} />
           </article>
         </div>
       </section>
       <section className="section section-muted">
         <div className="container">
-          <SectionIntro title="More Davis trip guides" />
-          <div className="guide-grid guide-grid-three">
+          <h2 id="more-davis-trip-guides" className="compact-related-heading">
+            Other Davis trip guides
+          </h2>
+          <div className="related-guide-links">
             {otherGuides.map((other) => (
               <Link
                 href={`/trip-guides/${other.slug}`}
                 key={other.slug}
-                className="guide-card"
+                className="related-guide-pill"
               >
-                <Image
-                  src={other.image}
-                  alt={other.alt}
-                  fill
-                  sizes="(max-width: 767px) 100vw, 33vw"
-                />
-                <div>
-                  <h3>{other.title}</h3>
-                  <p>{other.description}</p>
-                </div>
+                <span>{other.title}</span>
+                <ArrowRight aria-hidden="true" size={16} />
               </Link>
             ))}
           </div>

@@ -3,11 +3,12 @@ import { BookingButton } from "@/components/BookingButton";
 import { CrewInquiryForm } from "@/components/CrewInquiryForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
+import { PageFreshness } from "@/components/PageFreshness";
 import { PageHero } from "@/components/PageHero";
 import { ReviewCard } from "@/components/ReviewCard";
 import { SectionIntro } from "@/components/SectionIntro";
 import { StayEssentials } from "@/components/StayEssentials";
-import { guestQuotes, pageMetadata } from "@/data/site";
+import { guestQuotes, pageMetadata, phoneTelHref, site } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Crew & Extended-Stay Lodging in Davis WV",
@@ -27,6 +28,33 @@ const crewAmenities = [
   "Group booking options by phone"
 ];
 
+const crewSpecRows = [
+  {
+    item: "Room layouts",
+    detail: "King, Two-Queen, and Three-Bed Group rooms (solo or shared setups)"
+  },
+  {
+    item: "In-room basics",
+    detail: "Private bathroom, refrigerator, flat-screen TV with DirecTV, free Wi-Fi, irons/ironing boards"
+  },
+  {
+    item: "On-site property utilities",
+    detail: "Laundry machines, ice machine, and coffee makers available at the front desk"
+  },
+  {
+    item: "Job-site proximity",
+    detail: "Central Davis (~2 min to town dining, ~10 min to Thomas, ~15 min to Canaan Valley)"
+  },
+  {
+    item: "Work-truck parking & late shifts",
+    detail: "Office hours are 3:00pm–8:00pm; call 304-259-5245 ahead to confirm vehicle/trailer parking and late check-in"
+  },
+  {
+    item: "Multi-room & extended stays",
+    detail: "Public rooms start from $99 on select dates; call or submit the inquiry form below for group booking options"
+  }
+];
+
 const crewFaqs = [
   {
     question: "Does Alpine Lodge accommodate contractors and work crews?",
@@ -42,6 +70,11 @@ const crewFaqs = [
     question: "Are special group rates available for crews?",
     answer:
       "Group booking options are available. Call or email Alpine Lodge with the work dates, number of rooms, and expected length of stay to discuss current options."
+  },
+  {
+    question: "How do we handle late arrivals after 8:00pm or work-truck parking?",
+    answer:
+      "Because the front office operates from 3:00pm to 8:00pm, call 304-259-5245 ahead of arrival so the lodge can coordinate after-hours check-in and advise on parking for work trucks or trailers."
   },
   {
     question: "How do I check current rates and availability?",
@@ -81,17 +114,21 @@ export default function CrewLodgingPage() {
       <section className="section">
         <div className="container split">
           <div>
-            <h2>Working near Davis, Thomas, Canaan Valley, or Tucker County?</h2>
+            <h2 id="working-near-davis-tucker-county">
+              Working near Davis, Thomas, Canaan Valley, or Tucker County?
+            </h2>
           </div>
           <div className="prose">
             <p>
-              Alpine Lodge gives crews a straightforward place to stay between
-              workdays. Choose from King, Two-Queen, and Three-Bed room layouts
+              Alpine Lodge at 850 Sawmill Lane gives crews a straightforward place to stay
+              between workdays. Choose from King, Two-Queen, and Three-Bed room layouts
               depending on whether crew members are solo or sharing rooms.
             </p>
             <p>
               Public room rates start at $99 on select dates. Current rates, room types,
-              and multi-room options depend on your dates and stay length.
+              and multi-room group options depend on your dates and stay length—call{" "}
+              <a href={phoneTelHref()}>{site.phone}</a> (office 3:00pm–8:00pm) or draft a
+              request below.
             </p>
           </div>
         </div>
@@ -100,16 +137,39 @@ export default function CrewLodgingPage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
-            title="The work-stay basics are already here."
-            copy="A private room, a place to keep food and drinks cold, and simple property amenities for resetting after the shift."
+            id="crew-stay-specs-table"
+            title="Crew & multi-room stay specifications."
+            copy="Key logistics project managers and foremen check before booking Tucker County work rooms."
           />
-          <div className="amenity-grid">
-            {crewAmenities.map((amenity) => (
-              <div className="amenity-item" key={amenity}>
-                <CheckCircle2 aria-hidden="true" size={19} />
-                <span>{amenity}</span>
-              </div>
-            ))}
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Work-Stay Requirement</th>
+                  <th scope="col">Alpine Lodge Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {crewSpecRows.map((row) => (
+                  <tr key={row.item}>
+                    <th scope="row">{row.item}</th>
+                    <td>{row.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="crew-amenities-subblock">
+            <h3 id="work-stay-basics">Included work-stay basics</h3>
+            <div className="amenity-grid">
+              {crewAmenities.map((amenity) => (
+                <div className="amenity-item" key={amenity}>
+                  <CheckCircle2 aria-hidden="true" size={19} />
+                  <span>{amenity}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -118,7 +178,7 @@ export default function CrewLodgingPage() {
         <div className="container">
           <CrewInquiryForm heading="Booking several rooms for a crew?" />
           <div className="contact-essentials-wrap">
-            <StayEssentials title="Check-in, office hours & arrival details" />
+            <StayEssentials id="crew-stay-essentials" title="Check-in, office hours & arrival details" />
           </div>
         </div>
       </section>
@@ -127,6 +187,7 @@ export default function CrewLodgingPage() {
         <section className="section section-muted">
           <div className="container">
             <SectionIntro
+              id="crew-traveler-review"
               title="A 5/5 Google review from a multi-week work traveler."
               copy="From a business traveler who planned a two-week work stay at Alpine Lodge."
             />
@@ -140,9 +201,9 @@ export default function CrewLodgingPage() {
       <section className="section">
         <div className="container faq-teaser">
           <div>
-            <h2>Clear answers for the person booking the rooms.</h2>
+            <h2 id="crew-stay-faq">Clear answers for the person booking the rooms.</h2>
             <p>
-              Confirm current dates, rates, policies, and room availability before
+              Confirm current dates, rates, policies, parking, and room availability before
               committing a crew to the stay.
             </p>
             <div className="hero-actions">
@@ -152,6 +213,9 @@ export default function CrewLodgingPage() {
           <div className="compact-faq">
             <FaqAccordion items={crewFaqs} />
           </div>
+        </div>
+        <div className="container">
+          <PageFreshness path="/crew-lodging-davis-wv" title="Crew & Extended-Stay Lodging in Davis WV" />
         </div>
       </section>
     </>

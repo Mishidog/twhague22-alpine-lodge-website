@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Mail, Phone } from "lucide-react";
-import { phoneTelHref, site } from "@/data/site";
+import { phoneTelHref, site, slugifyHeading } from "@/data/site";
 
 export function CrewInquiryForm({ heading = "Send a group or crew stay inquiry" }) {
   const [dates, setDates] = useState("");
@@ -38,7 +38,7 @@ export function CrewInquiryForm({ heading = "Send a group or crew stay inquiry" 
   return (
     <div className="crew-inquiry-card">
       <div className="crew-inquiry-header">
-        <h2>{heading}</h2>
+        <h2 id={slugifyHeading(heading)}>{heading}</h2>
         <p>
           Office hours are 3:00pm–8:00pm at{" "}
           <a href={phoneTelHref()}>{site.phone}</a>. Outside office hours, fill in the basics

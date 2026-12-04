@@ -19,6 +19,7 @@ import { BookingButton, SecondaryLink } from "@/components/BookingButton";
 import { ExperienceCard } from "@/components/ExperienceCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
+import { PageFreshness } from "@/components/PageFreshness";
 import { ReviewCard } from "@/components/ReviewCard";
 import { SectionIntro } from "@/components/SectionIntro";
 import {
@@ -32,6 +33,7 @@ import {
   rateSignal,
   rooms,
   site,
+  slugifyHeading,
   tripGuides
 } from "@/data/site";
 
@@ -144,18 +146,20 @@ export default function HomePage() {
         <div className="container">
           <div className="split">
             <div>
-              <h2>Not a luxury resort. A smarter place to start the trip.</h2>
+              <h2 id="not-a-luxury-resort">Not a luxury resort. A smarter place to start the trip.</h2>
             </div>
             <div className="prose">
               <p>
-                You are booking a room in Davis, not a resort itinerary. That is the
-                point. Alpine Lodge puts value-minded travelers close to the Tucker
-                County places they already searched for.
+                Alpine Lodge is built for travelers who want a clean, well-kept Davis room
+                without paying for resort amenities they will not use. You skip on-site
+                breakfast, spa lobbies, and 24-hour valet—and in exchange get a fair-priced
+                basecamp at 850 Sawmill Lane minutes from Blackwater Falls, Canaan Valley,
+                and Thomas.
               </p>
               <p>
-                Sleep here, keep the plan flexible, and use the rest of the trip
-                spend for lift tickets, local food, gear, music, gas, and one more
-                stop before heading home.
+                Sleep here, keep the plan flexible, and spend the rest of the trip budget
+                on lift tickets, bike rentals across the street at Blackwater Bikes, local
+                food, live music, and one more stop before heading home.
               </p>
             </div>
           </div>
@@ -208,6 +212,7 @@ export default function HomePage() {
       <section className="section section-muted">
         <div className="container">
           <SectionIntro
+            id="room-basics-at-a-glance"
             title="Check the room basics in ten seconds."
             copy="Private bath, Wi-Fi, refrigerator, TV, direct booking, and designated pet-friendly rooms when the right room is available."
           />
@@ -218,7 +223,7 @@ export default function HomePage() {
                 <div key={item.title} className="amenity-proof-card">
                   <Icon aria-hidden="true" size={24} />
                   <div>
-                    <h3>{item.title}</h3>
+                    <h3 id={slugifyHeading(item.title)}>{item.title}</h3>
                     <p>{item.detail}</p>
                   </div>
                 </div>
@@ -229,7 +234,7 @@ export default function HomePage() {
             <div className="callout-card">
               <PawPrint aria-hidden="true" size={28} />
               <div>
-                <h3>Bring the dog — book the right room</h3>
+                <h3 id="bring-the-dog">Bring the dog — book the right room</h3>
                 <p>
                   Designated pet-friendly rooms are available for Davis road trips.
                   Confirm availability and current pet terms when booking.
@@ -240,7 +245,7 @@ export default function HomePage() {
             <div className="callout-card">
               <Car aria-hidden="true" size={28} />
               <div>
-                <h3>Working in Tucker County?</h3>
+                <h3 id="working-in-tucker-county">Working in Tucker County?</h3>
                 <p>
                   Contractors and work crews get Wi-Fi, fridges, laundry machines,
                   ice, and group booking options by phone.
@@ -255,6 +260,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <SectionIntro
+            id="explore-nearby-options"
             title="One room. A whole weekend of options."
             copy="Start with the highlights within 5 to 20 minutes of Davis, or browse all 11 nearby experiences including day trips."
           />
@@ -279,7 +285,9 @@ export default function HomePage() {
       <section className="section section-muted">
         <div className="container hub-map-section">
           <div>
-            <h2>About 5 to 20 minutes from the area&apos;s big reasons to visit.</h2>
+            <h2 id="central-davis-drive-times">
+              About 5 to 20 minutes from the area&apos;s big reasons to visit.
+            </h2>
             <p>
               Alpine Lodge sits in central Davis — not off to the side. Start with
               Blackwater Falls, head up to Canaan Valley, Timberline, or White Grass,
@@ -315,7 +323,7 @@ export default function HomePage() {
       <section className="section section-dark">
         <div className="container rooms-strip">
           <div>
-            <h2>Shower, fridge, Wi-Fi, TV, sleep. Then go again.</h2>
+            <h2 id="rooms-for-mountain-days">Shower, fridge, Wi-Fi, TV, sleep. Then go again.</h2>
             <p>
               Pick from King, Two-Queen, and Three-Bed room layouts depending on
               your group. Check live availability for exact bed configurations on
@@ -349,7 +357,7 @@ export default function HomePage() {
         <div className="container">
           <div className="rate-panel">
             <div>
-              <h2>{rateSignal.headline}</h2>
+              <h2 id="rooms-from-99">{rateSignal.headline}</h2>
               <p>{rateSignal.body}</p>
             </div>
             <div className="hero-actions">
@@ -360,6 +368,7 @@ export default function HomePage() {
 
           <div className="home-guides-block">
             <SectionIntro
+              id="practical-trip-guides"
               title="Practical plans you can use before you drive."
               copy="Clear itineraries for travelers who want the mountains, a fair room, and a weekend worth the drive."
             />
@@ -377,7 +386,7 @@ export default function HomePage() {
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw"
                   />
                   <div>
-                    <h3>{guide.title}</h3>
+                    <h3 id={slugifyHeading(guide.title)}>{guide.title}</h3>
                     <p>{guide.description}</p>
                   </div>
                 </Link>
@@ -392,6 +401,7 @@ export default function HomePage() {
           {guestQuotes.length > 0 && (
             <div className="home-reviews-block">
               <SectionIntro
+                id="guest-reviews"
                 title="Clean rooms, helpful service, and a practical stay."
                 copy="Selected 5/5 Google reviews from Alpine Lodge guests."
               />
@@ -405,7 +415,7 @@ export default function HomePage() {
 
           <div className="faq-teaser">
             <div>
-              <h2>Know what to expect before you arrive.</h2>
+              <h2 id="know-before-you-arrive">Know what to expect before you arrive.</h2>
               <p>
                 Check-in is 4:00pm, check-out is 11:00am, and the office is open
                 3:00pm–8:00pm. Read the full FAQ for pets, gear rentals, cancellation,
@@ -421,13 +431,14 @@ export default function HomePage() {
               <FaqAccordion items={homepageFaqs} />
             </div>
           </div>
+          <PageFreshness path="/" title="Alpine Lodge | Davis WV Basecamp Lodging" />
         </div>
       </section>
 
       <section className="section final-booking">
         <div className="container final-booking-inner">
           <Car aria-hidden="true" size={34} />
-          <h2>Make Davis your launch point.</h2>
+          <h2 id="make-davis-your-launch-point">Make Davis your launch point.</h2>
           <p>
             Reserve Alpine Lodge, then build the trip around waterfalls, ski areas,
             trails, music, food, and the people you came with.

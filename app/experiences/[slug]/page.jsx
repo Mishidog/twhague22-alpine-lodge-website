@@ -3,9 +3,15 @@ import { CheckCircle2, ExternalLink } from "lucide-react";
 import { BookingButton } from "@/components/BookingButton";
 import { ExperienceCard } from "@/components/ExperienceCard";
 import { JsonLd } from "@/components/JsonLd";
+import { PageFreshness } from "@/components/PageFreshness";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
-import { canonicalUrl, experiences, pageMetadata } from "@/data/site";
+import {
+  authoritativeGovLinks,
+  canonicalUrl,
+  experiences,
+  pageMetadata
+} from "@/data/site";
 
 export function generateStaticParams() {
   return experiences.map((item) => ({ slug: item.slug }));
@@ -77,11 +83,11 @@ export default async function ExperienceDetailPage({ params }) {
       <section className="section">
         <div className="container detail-layout">
           <article className="detail-article">
-            <h2>Why Davis works as your base</h2>
+            <h2 id="why-davis-works">Why Davis works as your base</h2>
             {item.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <h2>Before you go</h2>
+            <h2 id="before-you-go">Before you go: tips &amp; caveats</h2>
             <ul className="check-list">
               {item.tips.map((tip) => (
                 <li key={tip}>
@@ -90,6 +96,36 @@ export default async function ExperienceDetailPage({ params }) {
                 </li>
               ))}
             </ul>
+            <h2 id="official-conditions-planning">Official weather, road &amp; trail advisories</h2>
+            <p>
+              Mountain weather and access change rapidly across Tucker County. Confirm live
+              conditions via{" "}
+              <a
+                href={authoritativeGovLinks[1].href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                National Weather Service (weather.gov)
+              </a>
+              ,{" "}
+              <a
+                href={authoritativeGovLinks[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                USDA Forest Service (fs.usda.gov)
+              </a>
+              , and{" "}
+              <a
+                href={authoritativeGovLinks[2].href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                West Virginia 511
+              </a>{" "}
+              before heading out.
+            </p>
+            <PageFreshness path={`/experiences/${item.slug}`} title={item.seoTitle} />
           </article>
           <aside className="detail-aside">
             <div className="fact-box">
@@ -123,10 +159,13 @@ export default async function ExperienceDetailPage({ params }) {
       </section>
       <section className="section section-muted">
         <div className="container">
-          <SectionIntro title="More ways to use Alpine Lodge as your Davis base." />
+          <SectionIntro
+            id="more-ways-to-use-davis-base"
+            title="More ways to use Alpine Lodge as your Davis base."
+          />
           <div className="card-grid">
             {related.map((experience) => (
-              <ExperienceCard key={experience.slug} item={experience} />
+              <ExperienceCard key={experience.slug} item={experience} compact />
             ))}
           </div>
         </div>

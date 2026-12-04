@@ -1,12 +1,16 @@
 import { Clock, CalendarCheck, PhoneCall, PawPrint } from "lucide-react";
-import { stayEssentials } from "@/data/site";
+import { slugifyHeading, stayEssentials } from "@/data/site";
 
 const icons = [Clock, PhoneCall, CalendarCheck, PawPrint];
 
-export function StayEssentials({ title = "Good to know before you book" }) {
+export function StayEssentials({ title = "Good to know before you book", id }) {
+  const headingId = id || slugifyHeading(title);
+
   return (
     <div className="stay-essentials">
-      <h2 className="stay-essentials-heading">{title}</h2>
+      <h2 id={headingId} className="stay-essentials-heading">
+        {title}
+      </h2>
       <div className="stay-essentials-grid">
         {stayEssentials.map((item, index) => {
           const Icon = icons[index] || Clock;

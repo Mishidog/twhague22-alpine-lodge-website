@@ -1,3 +1,14 @@
+export const SITE_LAST_VERIFIED = "2026-12-04";
+export const SITE_LAST_VERIFIED_LABEL = "December 4, 2026";
+
+export function slugifyHeading(text = "") {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+}
+
 export const site = {
   name: "Alpine Lodge",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://alpinelodgewva.com",
@@ -265,8 +276,8 @@ export const experiences = [
     season: "All year, with strong fall and winter scenery",
     officialLink: "https://wvstateparks.com/parks/blackwater-falls-state-park/",
     body: [
-      "Blackwater Falls is the fast win from Alpine Lodge: check in on Sawmill Lane, drop the bags, and be at the park in about 5 minutes for the falls boardwalk, overlooks, trails, and classic West Virginia views.",
-      "Use Alpine Lodge for the room, then put the rest of the trip spend toward food, fuel, gear, and one more stop before heading home."
+      "Alpine Lodge (850 Sawmill Lane, Davis, WV 26260) sits about 5 minutes by car from Blackwater Falls State Park, with King, Two-Queen, and Three-Bed guest rooms starting from $99 on select dates. Check-in starts at 4:00pm (office open 3:00pm–8:00pm; call 304-259-5245 ahead for late arrivals).",
+      "Staying in central Davis puts you about 2 minutes from downtown dining and shops, directly across the street from Blackwater Bikes, and 10 minutes from Thomas—letting you spend more of your trip budget on trails, meals, lift tickets, and music instead of resort room markups."
     ],
     tips: [
       "Go early or late for easier parking and softer light.",
@@ -537,13 +548,13 @@ export const experiences = [
     season: "All year",
     officialLink: site.bookingUrl,
     body: [
-      "Traveling with a pet can make lodging harder than the trail plan. Alpine Lodge has designated pet-friendly rooms for trips built around Davis, Blackwater Falls, Canaan Valley, and Thomas.",
-      "Because pet-friendly rooms are limited, confirm availability and policies before you finalize the trip."
+      "Alpine Lodge at 850 Sawmill Lane in Davis, WV offers designated pet-friendly guest rooms about 5 minutes from Blackwater Falls State Park, 10 minutes from Thomas, and 15 minutes from Canaan Valley. Every room includes a private bath, refrigerator, flat-screen TV with DirecTV, and free Wi-Fi.",
+      "Because only select rooms are designated pet-friendly and availability fills quickly on peak mountain weekends, select a pet-friendly room type during direct booking or call 304-259-5245 (office open 3:00pm–8:00pm) to confirm current room availability and pet policies before you travel."
     ],
     tips: [
-      "Book directly and confirm the pet-friendly room type.",
-      "Bring towels, bags, leash, and a familiar bed or blanket.",
-      "Check pet rules for parks, trails, restaurants, and venues before you go."
+      "Book directly and confirm a designated pet-friendly room type ahead of arrival.",
+      "Pack towels, waste bags, a leash, water bowls, and a familiar dog blanket for muddy trail paws.",
+      "Confirm current leash and pet rules with West Virginia State Parks and Monongahela National Forest before hitting trailheads."
     ]
   }
 ];
@@ -554,33 +565,46 @@ export const tripGuides = [
     title: "A Budget Weekend in Davis, WV",
     seoTitle: "Budget Weekend in Davis WV | Affordable Alpine Lodge Trip Guide",
     description:
-      "Plan a Davis, WV weekend around Alpine Lodge, Blackwater Falls, local food, scenic drives, Thomas, and free or low-cost outdoor time.",
+      "How to plan a low-cost Tucker County weekend from Sawmill Lane using free overlooks, packed lunches in your room fridge, and short drives.",
     image: "/images/downtown-davis-wv.jpeg",
     alt: "Downtown Davis, West Virginia near Alpine Lodge",
-    audience: "Couples, friends, and families who want a real mountain weekend without resort pricing.",
+    audience: "Value-minded couples, friends, and families who want mountain scenery without resort surcharges.",
+    tableTitle: "Low-cost vs. optional paid stops around Davis",
+    tableColumns: ["Stop or Activity", "Typical Cost Tier", "Drive From Lodge", "Money-Saving Move"],
+    tableRows: [
+      ["Blackwater Falls boardwalk & overlooks", "Free park access", "~5 minutes", "Go early morning for open parking and soft light"],
+      ["Downtown Davis dinner & walk", "Moderate local dining", "~2 minutes", "Use your in-room refrigerator for breakfast and snacks"],
+      ["Canaan Valley scenic overlooks & short trails", "Free to low-cost", "~15 minutes", "Pack sandwiches and cold drinks before leaving Davis"],
+      ["Thomas galleries & Purple Fiddle music", "Free browsing / ticketed shows", "~10 minutes", "Check show calendars in advance before committing"]
+    ],
+    caveatsTitle: "Budget caveats & common mistakes to avoid",
+    caveats: [
+      "Breakfast is not included at Alpine Lodge and the former Sawmill Restaurant is permanently closed—stock simple breakfast items or trail snacks in your in-room refrigerator so morning meals stay inexpensive.",
+      "Off-peak rooms start from $99 on select dates, but October fall-foliage weekends and winter holiday periods sell out fast and carry stricter cancellation terms; check live dates early.",
+      "Office hours run 3:00pm–8:00pm. If your Friday drive arrives after 8:00pm, call 304-259-5245 ahead of time so check-in is coordinated cleanly."
+    ],
     days: [
       {
-        label: "Friday",
+        label: "Friday Evening: Arrive & Stock the Fridge",
         items: [
-          "Check in at Alpine Lodge and keep the first night easy.",
-          "Walk or drive into Davis for dinner.",
-          "Look at the next day's weather and pick a waterfall, hike, or Thomas plan."
+          "Check in at 850 Sawmill Lane starting at 4:00pm and chill drinks, fruit, and lunch supplies in your room refrigerator.",
+          "Walk or drive 2 minutes into downtown Davis for a relaxed local dinner instead of paying resort restaurant markups.",
+          "Check the National Weather Service forecast for Tucker County so Saturday matches actual trail and visibility conditions."
         ]
       },
       {
-        label: "Saturday",
+        label: "Saturday: Free Waterfalls & High-Country Loop",
         items: [
-          "Start with Blackwater Falls State Park.",
-          "Pack snacks or a simple lunch to keep costs down.",
-          "Spend the afternoon in Davis or Thomas, then catch food, music, or shops."
+          "Beat midday crowds at Blackwater Falls State Park (~5 minutes away) for the main boardwalk stairs, Lindy Point, and gentle forest paths.",
+          "Eat your packed lunch between stops so your trip budget goes toward local coffee, gear, or an evening out.",
+          "Spend late afternoon browsing East Avenue in Thomas (~10 minutes) for independent galleries and live music at The Purple Fiddle."
         ]
       },
       {
-        label: "Sunday",
+        label: "Sunday Morning: Scenic Drive Home",
         items: [
-          "Take a scenic drive toward Canaan Valley.",
-          "Choose one short trail or overlook before heading home.",
-          "Save favorite stops for a longer return trip."
+          "Check out by 11:00am and cruise south along WV-32 through Canaan Valley (~15 minutes) for wildlife viewing and valley overlooks.",
+          "Pick one short loop trail or overlook before heading out toward Corridor H so you avoid rushing the drive home."
         ]
       }
     ]
@@ -590,33 +614,46 @@ export const tripGuides = [
     title: "Ski Weekend Without Resort Prices",
     seoTitle: "Affordable Ski Weekend Near Timberline Mountain | Alpine Lodge",
     description:
-      "Use Alpine Lodge for a Davis, WV ski weekend near Timberline Mountain, Canaan Valley, and White Grass without making lodging the biggest line item.",
+      "Base in Davis for downhill laps at Timberline Mountain, cross-country touring at White Grass, and nearby rentals at Driftland Ski Shop.",
     image: "/images/white-grass-ski-touring.jpg",
     alt: "Snowy ski trails near Davis and Canaan Valley, West Virginia",
-    audience: "Skiers, snowboarders, Nordic skiers, and groups trying to keep the trip affordable.",
+    audience: "Downhill skiers, snowboarders, Nordic tourers, and multi-bed ski groups keeping lodging practical.",
+    tableTitle: "Comparing nearby winter areas from Alpine Lodge",
+    tableColumns: ["Winter Destination", "Discipline", "Drive From Lodge", "Rental & Planning Note"],
+    tableRows: [
+      ["Driftland Ski Shop", "Equipment rentals & tuning", "~1/8 mile", "Closest rental stop before driving up the valley"],
+      ["Timberline Mountain", "Downhill skiing & snowboarding", "~20 minutes", "Reserve lift tickets early on peak winter Saturdays"],
+      ["White Grass Ski Touring Center", "Cross-country skiing & snowshoeing", "~20 minutes", "Confirm daily natural snow base and trail report"],
+      ["Canaan Valley Resort", "Downhill skiing & snow tubing", "~15 minutes", "Good mixed-ability option for families and tubing"]
+    ],
+    caveatsTitle: "Winter travel trade-offs & snow caveats",
+    caveats: [
+      "Alpine Lodge is not slopeside—expect a ~15 to 20 minute drive on WV-32 to reach ski lifts, and allow extra time during active snow squalls.",
+      "High-elevation Tucker County roads freeze fast after sunset; check WV 511 road conditions before leaving home and bring appropriate winter tires.",
+      "Holiday ski weekends are excluded from the standard 24-hour cancellation window—confirm exact booking dates and cancellation rules on the live reservation page."
+    ],
     days: [
       {
-        label: "Before You Go",
+        label: "Pre-Trip Snow & Gear Prep",
         items: [
-          "Reserve the room early for winter weekends.",
-          "Check ski area conditions, rental details, and ticket availability.",
-          "Pack layers, boot bags, dry socks, snacks, and extra phone chargers."
+          "Book a King, Two-Queen, or Three-Bed Group room early for January–February weekends before slopeside overflow fills Davis.",
+          "Check live snow reports, lift ticket availability, and rental policies directly with Timberline Mountain, White Grass, Canaan Valley Resort, or Driftland Ski Shop (~1/8 mile from the lodge).",
+          "Pack boot trays or heavy-duty bags, extra dry wool socks, portable boot dryers, and cold-weather layers so gear dries overnight in the room."
         ]
       },
       {
-        label: "Ski Day",
+        label: "Full Ski or Touring Day",
         items: [
-          "Head to Timberline Mountain, Canaan Valley, or White Grass based on your style.",
-          "Keep lunch simple if the trip budget is tight.",
-          "Return to Davis for dinner and a lower-key evening."
+          "Leave Davis early along WV-32 to catch first chair at Timberline Mountain or groomed Nordic tracks at White Grass.",
+          "Use your in-room refrigerator to pack quick lunches and hydration if you want to skip pricey mid-mountain cafeteria lines.",
+          "After the lifts close, drive back to Davis for a hot shower, warm dinner in town, and low-key recovery with DirecTV and Wi-Fi."
         ]
       },
       {
-        label: "Recovery Morning",
+        label: "Sunday Half-Day & Departure",
         items: [
-          "Sleep in or take a short scenic drive.",
-          "If conditions are good, add a half-day ski or snowshoe session.",
-          "Book the next winter weekend before peak dates fill."
+          "Check out by 11:00am (load ski bags in the car before morning runs if heading straight home afterward).",
+          "Swap downhill crowds for a relaxed morning snowshoe or cross-country session at White Grass before starting the drive back."
         ]
       }
     ]
@@ -626,25 +663,38 @@ export const tripGuides = [
     title: "Rainy Day Ideas Around Davis",
     seoTitle: "Rainy Day Things To Do Near Davis WV | Alpine Lodge Guide",
     description:
-      "A rainy-day guide for Davis and Thomas visitors staying at Alpine Lodge, with food, music, shops, galleries, scenic drives, and indoor resets.",
+      "Turn a wet Tucker County forecast into an indoor food, gallery, live-music, and misty-waterfall day loop between Davis and Thomas.",
     image: "/images/thomas-west-virginia-east-avenue.jpg",
     alt: "Historic brick storefronts along East Avenue in Thomas, West Virginia",
-    audience: "Visitors who still want a good trip when the weather changes.",
+    audience: "Travelers adjusting outdoor plans when rain, low fog, or mountain storms roll through.",
+    tableTitle: "Wet-weather backup matrix from Sawmill Lane",
+    tableColumns: ["Weather Condition", "Best Pivot", "What to Skip", "Drive From Lodge"],
+    tableRows: [
+      ["Light rain or valley fog", "Blackwater Falls main boardwalk overlooks (dramatic high flow)", "Slippery rooty singletrack like Plantation Trail", "~5 minutes"],
+      ["Steady all-day rain", "East Avenue galleries, shops, coffee & cafes in Thomas", "Exposed backcountry plateaus like Dolly Sods", "~10 minutes"],
+      ["Evening storm", "Live music at The Purple Fiddle or dinner in downtown Davis", "Unlit rural forest roads after dark", "~2 to 10 minutes"],
+      ["Soaked gear reset", "On-site laundry machines + warm shower + DirecTV/Wi-Fi", "Trying to air-dry soaked boots in a damp car", "On property"]
+    ],
+    caveatsTitle: "Wet-weather safety & local caveats",
+    caveats: [
+      "Technical trails around Davis (especially Plantation Trail and Canaan backcountry singletrack) hold standing water and slick rock roots long after rain stops—check with Blackwater Bikes across the street before riding.",
+      "Do not head onto exposed Dolly Sods plateau trails during lightning, heavy fog, or high winds where cell reception is thin and temperatures drop quickly.",
+      "Small-town gallery and restaurant hours in Davis and Thomas shift by season and weekday; verify opening hours directly before driving over."
+    ],
     days: [
       {
-        label: "Stay Flexible",
+        label: "Morning: Slow Coffee & Mist Overlooks",
         items: [
-          "Use rainy weather for restaurants, coffee, shops, galleries, and live music.",
-          "Choose short overlooks instead of committing to a long exposed hike.",
-          "Keep dry clothes and shoes in the room so the evening is comfortable."
+          "Skip an early exposed ridge hike and start slowly with coffee and breakfast in downtown Davis (~2 minutes from Alpine Lodge).",
+          "If rainfall is light, walk the paved/boardwalk viewing platforms at Blackwater Falls (~5 minutes) where heavy rain turns the amber falls dramatic without deep mud."
         ]
       },
       {
-        label: "Davis & Thomas Loop",
+        label: "Afternoon & Evening: East Avenue in Thomas",
         items: [
-          "Start with a slow meal in Davis.",
-          "Drive to Thomas for shops, galleries, or a show calendar check.",
-          "Return to Alpine Lodge and reset for better weather the next morning."
+          "Drive 10 minutes up WV-32 to East Avenue in Thomas for independent art galleries, vintage/gift shops, warm soup or craft drinks, and afternoon acoustic sets.",
+          "Check The Purple Fiddle show calendar (purplefiddle.com) for evening touring bands and tickets.",
+          "Use Alpine Lodge's on-site laundry machines if trail clothes got drenched, then reset in a dry room for clearer skies tomorrow."
         ]
       }
     ]
@@ -654,25 +704,37 @@ export const tripGuides = [
     title: "Pet-Friendly Mountain Weekend",
     seoTitle: "Pet-Friendly Weekend in Davis WV | Alpine Lodge Trip Guide",
     description:
-      "Plan a pet-friendly Davis, WV mountain weekend with designated Alpine Lodge pet rooms, outdoor stops, scenic drives, and travel tips.",
+      "Practical dog-travel logistics for designated pet-friendly rooms at Alpine Lodge, leashed park stops, and muddy-paw room prep.",
     image: "/images/alpine-lodge-queen-room.jpg",
     alt: "Guest room at Alpine Lodge with a bed and work table",
-    audience: "Travelers bringing a dog to Davis, Blackwater Falls, Canaan Valley, or Thomas.",
+    audience: "Dog owners planning a road trip to Davis, Blackwater Falls, and Monongahela National Forest.",
+    tableTitle: "Dog-friendly planning checklist for Davis stays",
+    tableColumns: ["Trip Stage", "What to Confirm First", "Practical Packing / Prep", "Official Source / Action"],
+    tableRows: [
+      ["Booking your room", "Designated pet-friendly rooms are limited", "Select a pet-friendly room type or call 304-259-5245 (3pm–8pm)", "Direct booking page / Front desk"],
+      ["State park walks", "Leash length and boardwalk access rules", "6-ft leash, waste bags, collapsible water bowl", "WV State Parks (wvstateparks.com)"],
+      ["National Forest trails", "Current trailhead access & hunting-season visibility", "High-visibility collar/vest in fall, paw towels", "USDA Forest Service (fs.usda.gov)"],
+      ["Back at the lodge", "Quiet rest time & clean room reset", "Old bed sheet/blanket, dog food in room fridge", "Alpine Lodge house policy"]
+    ],
+    caveatsTitle: "Pet-stay trade-offs & rules to keep in mind",
+    caveats: [
+      "Not every room at Alpine Lodge accepts pets—never book a standard non-pet room assuming a dog can be added at check-in; confirm a designated pet room before arriving.",
+      "High-country mud, snow salt, and creek water are part of Tucker County trails; bring dedicated paw towels and a familiar crate or bed so the room stays tidy.",
+      "Indoor dining and music venues in Davis and Thomas generally restrict pets to outdoor patios when weather permits—plan takeout back to the room on cold or rainy evenings."
+    ],
     days: [
       {
-        label: "Book Smart",
+        label: "Step 1: Lock In the Right Room Before Packing",
         items: [
-          "Reserve a designated pet-friendly room and confirm current pet policies.",
-          "Pack leash, bags, towels, water bowl, and a familiar blanket.",
-          "Check pet rules for parks, restaurants, venues, and trails before arrival."
+          "Reserve a designated pet-friendly room directly and call 304-259-5245 during 3:00pm–8:00pm office hours if you have questions about current pet fees or multi-dog stays.",
+          "Pack an extra towel stack, waste bags, leash, water bowl, familiar blanket, and refrigerated wet food or treats for your in-room fridge."
         ]
       },
       {
-        label: "Easy Weekend",
+        label: "Step 2: Leashed Walks & Easy Rest Rhythm",
         items: [
-          "Choose short scenic stops and outdoor meals when available.",
-          "Build in rest time between longer walks.",
-          "Give the dog downtime in the room between drives, walks, and meals."
+          "Start with short leashed overlooks at Blackwater Falls State Park (~5 minutes) and quiet scenic pull-offs toward Canaan Valley (~15 minutes).",
+          "Build midday downtime back at the room between walks and drives—especially for older dogs or after rocky trails—and always verify current park and patio pet rules before heading out."
         ]
       }
     ]
@@ -876,6 +938,24 @@ export const partnerLinks = [
   }
 ];
 
+export const authoritativeGovLinks = [
+  {
+    name: "Monongahela National Forest (USDA Forest Service)",
+    href: "https://www.fs.usda.gov/mnf",
+    type: "Official .gov trails, Dolly Sods & leash rules"
+  },
+  {
+    name: "National Weather Service — Davis / Tucker County",
+    href: "https://www.weather.gov/pbz/",
+    type: "Official .gov mountain weather & winter advisories"
+  },
+  {
+    name: "West Virginia 511 Road Conditions (WVDOT)",
+    href: "https://www.wv511.org/",
+    type: "Official live WV-32 & mountain highway conditions"
+  }
+];
+
 export function absoluteUrl(path = "") {
   return `${site.url}${path}`;
 }
@@ -947,6 +1027,7 @@ export function lodgingBusinessCore() {
     "@type": ["Hotel", "LodgingBusiness", "LocalBusiness"],
     "@id": `${canonicalSiteUrl()}/#hotel`,
     name: site.name,
+    alternateName: "The Alpine Lodge",
     url: canonicalSiteUrl(),
     telephone: site.phone,
     email: site.email,
@@ -956,7 +1037,28 @@ export function lodgingBusinessCore() {
     checkoutTime: "11:00",
     petsAllowed: "Designated pet-friendly rooms",
     hasMap: mapUrl(),
-    sameAs: site.socials.map((social) => social.href),
+    areaServed: [
+      { "@type": "City", name: "Davis, WV" },
+      { "@type": "City", name: "Thomas, WV" },
+      { "@type": "AdministrativeArea", name: "Tucker County, WV" },
+      { "@type": "Place", name: "Blackwater Falls State Park" },
+      { "@type": "Place", name: "Canaan Valley, WV" }
+    ],
+    knowsAbout: [
+      "Davis, WV lodging",
+      "Blackwater Falls State Park lodging",
+      "Canaan Valley lodging",
+      "Timberline Mountain ski lodging",
+      "White Grass Nordic ski lodging",
+      "Pet-friendly lodging in Davis, WV",
+      "Contractor and crew lodging in Tucker County, WV",
+      "Mountain biking basecamp near Blackwater Bikes"
+    ],
+    sameAs: [
+      ...site.socials.map((social) => social.href),
+      googleReviewsUrl,
+      "https://wvtourism.com/company/alpine-lodge/"
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
